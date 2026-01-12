@@ -1,0 +1,117 @@
+import json
+import os
+from pathlib import Path
+from typing import Any, Dict, List, Set, Tuple
+
+
+def _load_json(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8", errors="replace"))
+
+
+def _iter_workflow_json_files(repo_root: Path) -> List[Path]:
+    patterns = [
+        "zabbix_rag_workflow*.json",
+        "hitl_*/*.json",
+        "kangnaix*.json",
+        "*.workflow.json",
+        "*workflow*.json",
+    ]
+    files: Set[Path] = set()
+    for pat in patterns:
+        for p in repo_root.glob(pat):
+            if p.is_file():
+                files.add(p)
+    return sorted(files, key=lambda x: str(x))
+
+
+def _extract_flow_node_types_and_plugins(obj: Any) -> Tuple[Set[str], Set[str]]:
+    flow_types: Set[str] = set()
+    plugin_ids: Set[str] = set()
+    if not isinstance(obj, dict):
+        return flow_types, plugin_ids
+    for n in obj.get("nodes") or []:
+        if not isinstance(n, dict):
+            continue
+        t = n.get("flowNodeType")
+        if isinstance(t, str) and t.strip():
+            flow_types.add(t.strip())
+        pid = n.get("pluginId")
+        if isinstance(pid, str) and pid.strip():
+            plugin_ids.add(pid.strip())
+    return flow_types, plugin_ids
+
+
+def _documented_workflow_pages(repo_root: Path) -> Dict[str, Any]:
+    meta = repo_root / ".fastgpt_upstream" / "document" / "content" / "docs" / "introduction" / "guide" / "dashboard" / "workflow" / "meta.json"
+    if not meta.is_file():
+        return {"status": "missing", "path": str(meta), "pages": []}
+    obj = _load_json(meta)
+    pages = obj.get("pages") if isinstance(obj, dict) else []
+    pages = [p for p in pages if isinstance(p, str)]
+    return {"status": "ok", "path": str(meta), "pages": pages, "title": obj.get("title"), "description": obj.get("description")}
+
+
+def _adapter_supported_flow_node_types() -> List[str]:
+    plugin_type = os.getenv("FASTGPT_PLUGIN_FLOW_NODE_TYPE") or "pluginModule"
+    http_type = os.getenv("FASTGPT_HTTP_FLOW_NODE_TYPE") or "httpRequest468"
+    return [
+        "workflowStart",
+        "chatNode",
+        "datasetSearchNode",
+        "classifyNode",
+        "pluginModule",
+        "pluginNode",
+        plugin_type,
+        "httpRequest468",
+        http_type,
+    ]
+
+
+def main() -> None:
+    repo_root = Path(os.getcwd())
+    doc = _documented_workflow_pages(repo_root)
+
+    observed_flow_types: Set[str] = set()
+    observed_plugins: Set[str] = set()
+    sources: List[Dict[str, Any]] = []
+
+    for p in _iter_workflow_json_files(repo_root):
+        try:
+            obj = _load_json(p)
+        except Exception:
+            continue
+        ft, pid = _extract_flow_node_types_and_plugins(obj)
+        if ft or pid:
+            sources.append({"path": str(p), "flowNodeTypes": sorted(ft), "pluginIds": sorted(pid)})
+        observed_flow_types |= ft
+        observed_plugins |= pid
+
+    supported = set(_adapter_supported_flow_node_types())
+    missing_from_adapter = sorted(observed_flow_types - supported)
+
+    report = {
+        "fastgpt_upstream": {
+            "dir": str(repo_root / ".fastgpt_upstream"),
+            "commit": None,
+        },
+        "docs": doc,
+        "observed": {
+            "workflow_json_files": sources,
+            "flowNodeTypes": sorted(observed_flow_types),
+            "pluginIds": sorted(observed_plugins),
+        },
+        "adapter": {
+            "supported_flowNodeTypes": sorted(supported),
+            "missing_flowNodeTypes_observed_in_examples": missing_from_adapter,
+            "notes": [
+                "missing_flowNodeTypes_observed_in_examples 表示：仓库内现有 workflow JSON 样例里出现过，但当前 Evo→FastGPT 适配器不会主动生成的节点类型。",
+                "适配器的目标是“从 EvoGraph 生成可用的 FastGPT workflow”，并不会覆盖 FastGPT 全量节点；若你的目标工作流依赖这些节点，推荐走 HITL 或扩展 EvoGraph/适配器映射。",
+            ],
+        },
+    }
+
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

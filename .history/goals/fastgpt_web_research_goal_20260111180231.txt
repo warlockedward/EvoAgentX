@@ -1,0 +1,33 @@
+为 FastGPT 生成一个可直接导入运行的工作流（必须包含：联网搜索 → 结果排序 → 循环爬取 → 汇总输出）。
+
+用户输入：一个主题/问题（workflowStart.userChatInput）。
+
+节点要求（请在 sub_tasks 里显式写出每个节点的 flowNodeType）：
+1) search_web：flowNodeType="httpRequest468"。用途：联网搜索。
+   - 请求 URL 使用 r.jina.ai 代理 DuckDuckGo：
+     https://r.jina.ai/http://duckduckgo.com/html/?q={{q}}
+   - 其中 q 来自 workflowStart.userChatInput
+   - 输出命名：search_html
+2) rank_results：flowNodeType="chatNode"。用途：从 search_html 的 HTML 中抽取前 5 个结果（title,url,snippet），并按与用户问题相关性排序。
+   - 输出命名：ranked_urls
+   - 输出类型：arrayString（只需要 url 数组）
+3) loop_fetch：flowNodeType="loop"。循环输入为 ranked_urls。
+   3.1) loop_start：flowNodeType="loopStart"，parent 指向 loop_fetch
+   3.2) fetch_page：flowNodeType="httpRequest468"，parent 指向 loop_fetch。用途：抓取单个 URL 内容。
+        - 请求 URL 使用 r.jina.ai 代理：
+          https://r.jina.ai/http://{{url}}
+        - 其中 url 来自 loop_start.loopStartInput
+        - 输出命名：page_text
+   3.3) summarize_page：flowNodeType="chatNode"，parent 指向 loop_fetch。用途：对 page_text 提取与用户问题最相关的要点（必须包含引用 url）。
+        - 输出命名：page_summary
+   3.4) loop_end：flowNodeType="loopEnd"，parent 指向 loop_fetch。用途：收集 page_summary（作为 loop 输出）
+4) final_report：flowNodeType="chatNode"。用途：基于所有 page_summary 生成最终回答，要求：结构化要点 + 来源列表。
+   - 输出命名：final_answer
+
+连接要求：
+- workflowStart -> search_web -> rank_results -> loop_fetch -> final_report
+- loop 内部：loop_start -> fetch_page -> summarize_page -> loop_end
+
+注意：
+- 思考过程不要混入最终输出
+- 只返回结构化 JSON

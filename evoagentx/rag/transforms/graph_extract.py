@@ -227,9 +227,10 @@ if __name__ == "__main__":
     # llm = OpenRouterLLM(config=config)
 
     from evoagentx.models import OpenAILLMConfig, OpenAILLM
+    from evoagentx.utils.env import resolve_llm_model
 
     config = OpenAILLMConfig(
-        model="gpt-4o-mini",
+        model=resolve_llm_model(default="gpt-4o-mini"),
         temperature=0.7,
         max_tokens=1000,
         openai_key=os.environ["OPENAI_API_KEY"],

@@ -1,0 +1,30 @@
+
+version: '3.8'
+
+services:
+  evo-service:
+    build: .
+    container_name: evo-service
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - fastgpt-net
+
+  # This is a placeholder for FastGPT service to show how they would link
+  # fastgpt:
+  #   image: labring/fastgpt:latest
+  #   ports:
+  #     - "3000:3000"
+  #   networks:
+  #     - fastgpt-net
+  #   depends_on:
+  #     - mongo
+  #     - pg
+
+networks:
+  fastgpt-net:
+    driver: bridge

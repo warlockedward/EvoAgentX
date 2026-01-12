@@ -1,0 +1,3705 @@
+﻿{
+  "nodes": [
+    {
+      "nodeId": "userGuide",
+      "name": "common:core.module.template.system_config",
+      "intro": "common:core.module.template.system_config_info",
+      "avatar": "core/workflow/template/systemConfig",
+      "flowNodeType": "userGuide",
+      "position": {
+        "x": -985.9978276751813,
+        "y": 489.9383002927948
+      },
+      "version": "481",
+      "inputs": [
+        {
+          "key": "welcomeText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "string",
+          "label": "core.app.Welcome Text",
+          "value": ""
+        },
+        {
+          "key": "variables",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "core.app.Chat Variable",
+          "value": []
+        },
+        {
+          "key": "questionGuide",
+          "valueType": "any",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "core.app.Question Guide",
+          "value": {
+            "open": false
+          }
+        },
+        {
+          "key": "tts",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": {
+            "type": "web"
+          }
+        },
+        {
+          "key": "whisper",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": {
+            "open": false,
+            "autoSend": false,
+            "autoTTSResponse": false
+          }
+        },
+        {
+          "key": "scheduleTrigger",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": null
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "448745",
+      "name": "common:core.module.template.work_start",
+      "intro": "",
+      "avatar": "core/workflow/template/workflowStart",
+      "flowNodeType": "workflowStart",
+      "position": {
+        "x": -914.9978276751813,
+        "y": -126.06169970720521
+      },
+      "version": "481",
+      "inputs": [
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "required": true,
+          "toolDescription": "User Question",
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "userChatInput",
+          "key": "userChatInput",
+          "label": "common:core.module.input.label.user question",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        },
+        {
+          "id": "userFiles",
+          "key": "userFiles",
+          "label": "app:workflow.user_file_input",
+          "description": "app:workflow.user_file_input_desc",
+          "type": "static",
+          "valueType": "arrayString"
+        }
+      ]
+    },
+    {
+      "nodeId": "g9u3tK1TOCjGcKky",
+      "name": "PI内容预提取",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 1843.0021723248187,
+        "y": -739.0616997072052
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "Qwen3-32B",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "请一步步推理，并且对你的结论进行二次自检，你只需要输出最终结果。\n请根据提供的PI文件，提取以下三个字符串字段，每个字段应完全对应区域的所有文本信息，不得有修改：\n## 1. 表头信息 (Header_Info)：原样提取顶部区域的所有文本信息\n## 2. 表体产品信息 (Body_Products_Info)： 原样提取表格中所有产品行的文本信息。\n## 3. 表尾信息 (Footer_Summary_Info)： 原样提取表格下方到签名区域的所有文本信息。\n## 输出格式\n基于JSON格式输出，保持格式正确\n",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "Content to Retrieve",
+          "value": [
+            "hhO7ASfp8h21URWY",
+            "system_text"
+          ],
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "表头信息",
+              "key": "Header_Info",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "产品描述",
+              "key": "Body_Products_Info",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "表尾信息",
+              "key": "Footer_Summary_Info",
+              "enum": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "Returns true when all fields are fully extracted (success includes model extraction or using default values)",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "A JSON string, e.g., {\"name\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "rME13zsceKsGKfup",
+          "key": "Header_Info",
+          "label": "提取结果-Header_Info",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "lgA9qcsbZMpJRdfZ",
+          "key": "Body_Products_Info",
+          "label": "提取结果-Body_Products_Info",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "hAQcjZ1KEL56vMpA",
+          "key": "Footer_Summary_Info",
+          "label": "提取结果-Footer_Summary_Info",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "hhO7ASfp8h21URWY",
+      "name": "文档解析",
+      "intro": "解析本轮对话上传的文档，并返回对应文档内容",
+      "avatar": "core/workflow/template/readFiles",
+      "flowNodeType": "readFiles",
+      "showStatus": true,
+      "position": {
+        "x": 413.00217232481873,
+        "y": -330.0616997072052
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "arrayString",
+          "label": "app:workflow.file_url",
+          "required": true,
+          "value": [
+            [
+              "448745",
+              "userFiles"
+            ]
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_text",
+          "key": "system_text",
+          "label": "app:workflow.read_files_result",
+          "description": "Original document text, consisting of file names and document content, separated by hyphens between multiple files.",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "ul9uNKzzg8v46whx",
+      "name": "表头表尾信息提取",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 2629.0021723248187,
+        "y": -190.0616997072052
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "Qwen-30B-A3B",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "提取客户名称，币种，表头备注，销售方业务员或联系人。\n",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "Content to Retrieve",
+          "value": "{{$g9u3tK1TOCjGcKky.rME13zsceKsGKfup$}}\n---\n{{$g9u3tK1TOCjGcKky.hAQcjZ1KEL56vMpA$}}",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "客户名称",
+              "key": "customerName",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "币种",
+              "key": "Currency",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "表头备注",
+              "key": "HeaderRemarks",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "销售方业务员名称",
+              "key": "SellerContactPerson",
+              "enum": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "Returns true when all fields are fully extracted (success includes model extraction or using default values)",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "A JSON string, e.g., {\"name\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "i6NmH5Gh1kIiJuCr",
+          "key": "customerName",
+          "label": "提取结果-customerName",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "eGxcyUBKz4ScZYAP",
+          "key": "Currency",
+          "label": "提取结果-Currency",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "lnaEBY8SUMneQhwo",
+          "key": "HeaderRemarks",
+          "label": "提取结果-HeaderRemarks",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "kQDoKi7bOp4aJ0xq",
+          "key": "SellerContactPerson",
+          "label": "提取结果-SellerContactPerson",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "thaECfedolza2gXo",
+      "name": "产品信息提取",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 3366.0021723248187,
+        "y": -1271.0616997072052
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "Qwen3-32B",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "请作为数据提取专家，严格按照以下步骤和要求处理我提供的 Markdown 表格数据\n### 1. 核心要求：\n* **输入数据格式：** Markdown 表格。\n* **输出数据格式：** 一个名为 `ProductList` 的 JSON 数组。\n* **核心字段定义：** 提取并使用以下五个字段：`No`, `Name`, `Desc`, `Size`, `Qty`。\n\n### 2. 动态字段处理（Other）：\n* **新增字段：** 添加一个名为 `Other` 的对象属性。\n* **内容要求：** 将输入表格中**所有未被核心字段 (No, Name, Desc, Size, Qty) 指定提取的列**，作为键值对存入 `Other` 对象中。例如，如果表格有 \"Color\" 和 \"Weight\" 列，它们应被提取到 `Other` 示例如下：`\"Other\": {\"Color\": \"...\", \"Weight\": \"...\"}`。\n\n### 3. 特殊处理规则（合并单元格）：\n* **“描述”(Desc) 字段处理：** 该字段在输入表格中可能存在**垂直合并单元格**的情况。\n* **提取逻辑：** 仅当该合并单元格在**第一行**显示其内容时，后续对应于该合并单元格的行会显示为空（`\"\"`）。\n* **赋值逻辑：** 对于所有属于同一合并区域的行，请将**第一行**中提取到的 **`Desc` 值**赋给所有后续行的 `Desc` 字段。如果某行对应的 `Desc` 单元格非空，则直接提取该值。\n### 5. 数据过滤规则\n* 仅提取被套类（名称中包含Duvet Cover）的产品，其它类型的不要\n* 匹配范围： 检查 Name 或 Desc 字段。\n* 匹配条件： 1. 包含关键词 \"DUVET COVER\"（忽略大小写）。 2. 如果当前行属于某个合并单元格（Desc 区域），且该区域的首行包含 \"DUVET COVER\"，则该区域内的所有行均视为符合条件（即使该行本身描述较简略，如仅显示 \"1BR\"或DUVET COVER + 其他字段）。 3. 排除任何不属于床上用品被套类别的杂项。\n### 6. 输出格式示例：\n请确保最终输出**仅包含** JSON 数组，无需任何解释性文字或代码块外部内容。\n\n```json\nProductList: [\n  {\n    \"No\": \"...\",\n    \"Name\": \"...\",\n    \"Desc\": \"...\",\n    \"Size\": \"...\",\n    \"Qty\": \"...\",\n    \"Other\": {\n      // 存放所有未被指定提取的列\n    }\n  },\n  // ... 更多产品数据\n]\n```\n不要遗漏，不要杜撰",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "Content to Retrieve",
+          "value": [
+            "g9u3tK1TOCjGcKky",
+            "lgA9qcsbZMpJRdfZ"
+          ],
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "object",
+              "required": false,
+              "defaultValue": "",
+              "desc": "产品列表",
+              "key": "ProductList",
+              "enum": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "Returns true when all fields are fully extracted (success includes model extraction or using default values)",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "A JSON string, e.g., {\"name\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "hHP76W0zF2HSVnzY",
+          "key": "ProductList",
+          "label": "提取结果-ProductList",
+          "valueType": "object",
+          "type": "static"
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "xmO8CzYXNjbnGeaj",
+      "name": "指定回复",
+      "intro": "该模块可以直接回复一段指定的内容。常用于引导、提示。非字符串内容传入时，会转成字符串进行输出。",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 1057.0021723248187,
+        "y": -293.0616997072052
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "### PI内容预提取\n---\n",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "vszbmLTrxDkI8KDW",
+      "name": "批量执行特征提取",
+      "intro": "输入一个数组，遍历数组并将每一个数组元素作为输入元素，执行工作流。",
+      "avatar": "core/workflow/template/loop",
+      "flowNodeType": "loop",
+      "showStatus": true,
+      "position": {
+        "x": 4152,
+        "y": -2277
+      },
+      "inputs": [
+        {
+          "key": "loopInputArray",
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "arrayObject",
+          "required": true,
+          "label": "workflow:loop_input_array",
+          "value": [
+            [
+              "thaECfedolza2gXo",
+              "hHP76W0zF2HSVnzY"
+            ]
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "childrenNodeIdList",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "arrayString",
+          "label": "",
+          "value": [
+            "apObmI99iXZYxw0X",
+            "cpPWfxqrgzMcGu9h",
+            "s4NJv2kadyT0UNla",
+            "zP4xeUEGw58GknEu",
+            "zmNpPzUiatja6epx",
+            "sGJBZaL6bPXnAXQu",
+            "vAz3L77iZotCRsbW",
+            "qAFxIzc5foOfgZL6",
+            "q9pg6b9oLNKOUFVv",
+            "cXB8U3m8ay9Hkmm4",
+            "xeWMkGYQ32UWZFJn"
+          ]
+        },
+        {
+          "key": "nodeWidth",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "number",
+          "label": "",
+          "value": 5961.999999999999
+        },
+        {
+          "key": "nodeHeight",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "number",
+          "label": "",
+          "value": 3877
+        },
+        {
+          "key": "loopNodeInputHeight",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "number",
+          "label": "",
+          "value": 85,
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "loopArray",
+          "key": "loopArray",
+          "label": "workflow:loop_result",
+          "type": "static",
+          "valueType": "arrayString",
+          "valueDesc": "",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "apObmI99iXZYxw0X",
+      "parentNodeId": "vszbmLTrxDkI8KDW",
+      "name": "开始",
+      "avatar": "core/workflow/template/loopStart",
+      "flowNodeType": "loopStart",
+      "showStatus": false,
+      "position": {
+        "x": 4222.255524331921,
+        "y": -327.674992362558
+      },
+      "inputs": [
+        {
+          "key": "loopStartInput",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "required": true,
+          "value": "",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "loopStartIndex",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "number",
+          "label": "workflow:Array_element_index",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "loopStartIndex",
+          "key": "loopStartIndex",
+          "label": "workflow:Array_element_index",
+          "type": "static",
+          "valueType": "number",
+          "description": ""
+        },
+        {
+          "id": "loopStartInput",
+          "key": "loopStartInput",
+          "label": "数组元素",
+          "type": "static",
+          "valueType": "object"
+        }
+      ]
+    },
+    {
+      "nodeId": "cpPWfxqrgzMcGu9h",
+      "parentNodeId": "vszbmLTrxDkI8KDW",
+      "name": "结束",
+      "avatar": "core/workflow/template/loopEnd",
+      "flowNodeType": "loopEnd",
+      "showStatus": false,
+      "position": {
+        "x": 9684.25552433192,
+        "y": -224.674992362558
+      },
+      "inputs": [
+        {
+          "key": "loopEndInput",
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "any",
+          "label": "",
+          "required": true,
+          "value": [
+            "cXB8U3m8ay9Hkmm4",
+            "answerText"
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "s4NJv2kadyT0UNla",
+      "parentNodeId": "vszbmLTrxDkI8KDW",
+      "name": "面料特征提取",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 4762.255524331921,
+        "y": -1951.674992362558
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "gpt-oss",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "从用户提供的JSON对象的Desc属性中，提取面料的颜色(Color),成分(Composition),纱线密度(ThreadCount), 品类(Type), 缎条长度(StripeLength)\n在提取字段的值时，必须将识别到的英文或中文描述，严格映射并取值为提供的中文库中的一个项。如果无法匹配，则应提取原始英文信息或使用\"未匹配/N/A\"等占位符（优先提取原始信息）。\n请一步步推理，并进行二次自检，只需要输出最终结果\n\n\n* ** 品类 ** 提取规则说明：\n * 斜纹：Twill（woven）\n * 缎条：Stripe\n * 提花：Jacquard\n * 天丝：Tencel\n * 平布：TC250以下，Plain/Satin\n * 贡缎：Plain/Satin\n\n* ** 颜色 ** 提取规则说明：\n * white是漂白色\n * 未写明颜色，默认是漂白色\n\n* **缎条长度** 提取规则说明：\n * 必须包含stripe\n * 单位是CM\n * 示例数据：4mm sateen stripe，则结果为0.4CM；3cm stripes则结果为3CM\n\n* ** 纱线密度 ** 提取规则说明\n * 写明了TC/T，直接提取\n * 系统面料的纱支相加大约取整 173*120：173+120=293，可以认为是300TC，173*(65+65) ：173+65+65=303，也可认为是300TC。\n\n\n1.  **颜色(Color)** 提取库：\n    * 漂白色\n    * 浅蓝色\n    * 大红色\n    * 香槟色\n    * 原生态色\n    * 粉色\n    * 浅灰色\n    * 墨色\n    * 多色\n2. **成分(Composition)** 提取库\n    * 80%棉20%涤\n    * 100%棉\n    * 50%棉50%涤\n    * 涤棉\n    * 100%纤维素纤维\n    * 60%棉40%涤\n    * 全涤\n    * 70%棉30%涤\n    * 65%棉35%涤\n    * 60%棉/40%涤\n    * 95%棉5%涤\n    * 90%棉10%涤\n    * 80%棉20%莱赛尔\n    * 60%莱赛尔40%棉\n    * 55%棉/45%涤\n3. **纱线密度(ThreadCount)**提取库\n    * 250TC\n    * 300TC\n    * 350TC\n    * 400TC\n    * 200TC\n    * 240TC\n    * 330TC\n    * 600TC\n    * 320TC\n    * 220TC\n    * 460TC",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "Content to Retrieve",
+          "value": "{{$apObmI99iXZYxw0X.loopStartInput$}}\n",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "成分",
+              "key": "Composition",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "颜色",
+              "key": "Color",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "纱线密度",
+              "key": "ThreadCount",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "品类",
+              "key": "Type",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "缎条长度",
+              "key": "StripeLength",
+              "enum": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "Returns true when all fields are fully extracted (success includes model extraction or using default values)",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "A JSON string, e.g., {\"name\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "eObYQXuLS8BjBhEE",
+          "key": "Composition",
+          "label": "提取结果-Composition",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "cV5YXP2SP2oMhtiQ",
+          "key": "Color",
+          "label": "提取结果-Color",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "zGcM8BCuyKkxFV3F",
+          "key": "ThreadCount",
+          "label": "提取结果-ThreadCount",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "z2y90VTXwvgHXrQD",
+          "key": "Type",
+          "label": "提取结果-Type",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "buE38U1bYwbUqBit",
+          "key": "StripeLength",
+          "label": "提取结果-StripeLength",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "zP4xeUEGw58GknEu",
+      "parentNodeId": "vszbmLTrxDkI8KDW",
+      "name": "提取面料名称",
+      "intro": "执行一段简单的脚本代码，通常用于进行复杂的数据处理。",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 5548.255524331921,
+        "y": -1758.174992362558
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "workflow:these_variables_will_be_input_parameters_for_code_execution",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "js",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "function main({ composition, color, threadCount, desc, stripeLength }) {\n  const dataList = [\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"贡缎/C40S*(C60/T40)40S/140*110/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"80%棉20%涤\", \"密度\": \"T250\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"贡缎/JC60S*(C60/T40)40S/173*120/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"80%棉20%涤\", \"密度\": \"T300\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"贡缎/JC60S*C40S/173*120/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"经典T350-SD-60S-C/JC60S*JC60S/173*(89+89)/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T350\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"贡缎/JC80S*JC60S/200*(92+92)/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T400\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"贡缎/JC60S*JC80S/200*(92+92)/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T400\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"贡缎/JC80S*JC80S/200*(100+100)/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T400\" },\n    { \"面料品类\": \"斜纹\", \"面料\": \"斜纹布/JC60S*(JC60/T40)60S/200*(75+75)/斜纹\", \"颜色\": \"漂白色\", \"成分\": \"80%棉20%涤\", \"密度\": \"T350\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"羽毛花/JC60S*C40S/173*120/缎纹大提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"平布 / 平布\", \"面料\": \"平布/(T50/C50)40S*(T50/C50)40S/110*90/平纹\", \"颜色\": \"漂白色\", \"成分\": \"50%棉50%涤\", \"密度\": \"T200\" },\n    { \"面料品类\": \"平布 / 平布\", \"面料\": \"平布/C40S*(C60/T40)40S/110*90/平纹\", \"颜色\": \"漂白色\", \"成分\": \"80%棉20%涤\", \"密度\": \"T200\" },\n    { \"面料品类\": \"平布 / 平布\", \"面料\": \"平布/C40S*C40S/110*90/平纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T200\" },\n    { \"面料品类\": \"平布 / 平布\", \"面料\": \"平布/(C80/T20)40S*(C80/T20)40S/133*(58+58)/平纹\", \"颜色\": \"漂白色\", \"成分\": \"80%棉20%涤\", \"密度\": \"T250\" },\n    { \"面料品类\": \"平布 / 平布\", \"面料\": \"平布/(T50/JC50)60S*(T50/C50)40S/173*(65+65)/平纹\", \"颜色\": \"漂白色\", \"成分\": \"50%棉50%涤\", \"密度\": \"T300\" },\n    { \"面料品类\": \"平布 / 平布\", \"面料\": \"平布/C40S*C40S/110*90/平纹\", \"颜色\": \"浅蓝色\", \"成分\": \"100%棉\", \"密度\": \"T200\" },\n    { \"面料品类\": \"斜纹\", \"面料\": \"洗涤T300-X/JC60S*100D/200*98/斜纹\", \"颜色\": \"漂白色\", \"成分\": \"涤棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"贡缎/C40S*C40S/140*100/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T240\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"贡缎/JC60S*JC60S/173*156/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T330\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"生态优棉-T300/JC60S*C40S/173*120/缎纹\", \"颜色\": \"素白\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"经典T300-D/JC60S*JC60S/173*127/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"至尊T600-D(120S)/JC120S/2*JC120S/2/200*100/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T600\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"贡缎/JC60S*C40S/173*120/缎纹\", \"颜色\": \"大红色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"天丝\", \"面料\": \"天丝/TEL50S*TEL60S/173*156/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%纤维素纤维\", \"密度\": \"T330\" },\n    { \"面料品类\": \"天丝\", \"面料\": \"天丝/TEL50S*TEL60S/173*156/缎纹\", \"颜色\": \"香槟色\", \"成分\": \"100%纤维素纤维\", \"密度\": \"T330\" },\n    { \"面料品类\": \"缎纹小提花\", \"面料\": \"0.4CM缎条/(C60/T40)40S*(C60/T40)40S/140*110/缎纹小提花\", \"颜色\": \"漂白色\", \"成分\": \"60%棉40%涤\", \"密度\": \"T250\" },\n    { \"面料品类\": \"缎纹小提花\", \"面料\": \"0.4CM缎条/JC60S*C40S/173*120/缎纹小提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹小提花\", \"面料\": \"1CM缎条/JC60S*C40S/173*120/缎纹小提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹小提花\", \"面料\": \"1CM缎条/C40S*(C60/T40)40S/140*110/缎纹小提花\", \"颜色\": \"漂白色\", \"成分\": \"80%棉20%涤\", \"密度\": \"T250\" },\n    { \"面料品类\": \"缎纹小提花\", \"面料\": \"1CM缎条(横纹)/JC60S*JC80S/200*(92+92)/缎纹小提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T400\" },\n    { \"面料品类\": \"缎纹小提花\", \"面料\": \"1CM缎条(横纹)/JC60S*(C60/T40)40S/173*120/缎纹小提花\", \"颜色\": \"漂白色\", \"成分\": \"80%棉20%涤\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹小提花\", \"面料\": \"3CM缎条/JC60S*C40S/173*120/缎纹小提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹小提花\", \"面料\": \"9CM方格/JC60S*C40S/173*120/缎纹小提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹小提花\", \"面料\": \"2CM斜纹条/(T50/JC50)60S*(T50/C50)40S/173*(65+65)/1/2斜纹小提花\", \"颜色\": \"漂白色\", \"成分\": \"50%棉50%涤\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹小提花\", \"面料\": \"缎条横纹(威斯汀)/T100D(48F)*T150D(96F)/170*82/缎纹小提花\", \"颜色\": \"漂白色\", \"成分\": \"全涤\", \"密度\": \"T250\" },\n    { \"面料品类\": \"缎纹小提花\", \"面料\": \"半岛小格/JC60S*JC60S/200*120/缎纹小提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T320\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"风车花/(T50/C50)40S*(T50/C50)40S/173*85/缎纹大提花\", \"颜色\": \"漂白色\", \"成分\": \"50%棉50%涤\", \"密度\": \"T250\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"麦穗花(横纹)/(T50/JC50)60S*(T50/C50)40S/173*120/缎纹大提花\", \"颜色\": \"漂白色\", \"成分\": \"50%棉50%涤\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"横纹水波纹/JC60S*C40S/173*120/缎纹大提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"春回大地/JC60S*C40S/173*120/缎纹大提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"皇格凯利/JC80S*JC60S/173*(89+89)/缎纹大提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T350\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"逸然/JC80S*JC60S/173*(89+89)/缎纹大提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T350\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"梦中缘/JC60S*C40S/173*120/缎纹大提花\", \"颜色\": \"大红色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"重峦/JC60S*JC80S/173*(89+89)/缎纹大提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T350\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"交融/JC60S*JC80S/173*(89+89)/缎纹大提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T350\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"经典T350-SD-60S-C/JC60S*JC60S/173*(89+89)/缎纹\", \"颜色\": \"原生态色\", \"成分\": \"100%棉\", \"密度\": \"T350\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"花好月圆/JC60S*C40S/173*120/缎纹大提花\", \"颜色\": \"大红色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"平布 / 平布\", \"面料\": \"XD-T220(35S)/(C70/T30)34S*(C70/T30)34S/140*80/平纹\", \"颜色\": \"漂白色\", \"成分\": \"70%棉30%涤\", \"密度\": \"T220\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"经典T350-BD(60S)-D/JC60S*(C60/T40)60S/200*（50+50*2）/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"80%棉20%涤\", \"密度\": \"T350\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"精纺T350/JC60S*JC60S/200*150/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T350\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"洗涤T300-RS/JC60S*100D/200*98/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"65%棉35%涤\", \"密度\": \"T300\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"耐氯贡缎/JC60S*JC60S/173*(89+89)/缎纹\", \"颜色\": \"原生态色\", \"成分\": \"100%棉\", \"密度\": \"T350\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"经典T350(60S)-CF/JC60S*JC60S/173*(89+89)/缎纹\", \"颜色\": \"粉色\", \"成分\": \"100%棉\", \"密度\": \"T350\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"T600-TX/JC120S/2*JC120S/2/173*128/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T600\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"HD-T350/(JC60/T40)60S*(C60/T40)60S/173*(86+86)/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"60%棉/40%涤\", \"密度\": \"T350\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"超柔T300/JC60S*C40S/173*120/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"超柔T400/JC80S*JC60S/200*(92+92)/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T400\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"魅影/JC60S*C40S/173*120/缎纹大提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"五悦/JC60S*C40S/173*120/缎纹大提花\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹大提花\", \"面料\": \"璞素缎条/JC60S*(C60T40)40S/173*120/缎纹小提花\", \"颜色\": \"漂白色\", \"成分\": \"80%棉20%涤\", \"密度\": \"T300\" },\n    { \"面料品类\": \"有色耐洗\", \"面料\": \"舒曼/(C94/T6)60S*JC60S/140*110/斜纹\", \"颜色\": \"浅灰色\", \"成分\": \"95%棉5%涤\", \"密度\": \"T250\" },\n    { \"面料品类\": \"有色耐洗\", \"面料\": \"回朴/(C94/T6)60S*JC60S/173*127/斜纹\", \"颜色\": \"浅灰色\", \"成分\": \"95%棉5%涤\", \"密度\": \"T300\" },\n    { \"面料品类\": \"有色耐洗\", \"面料\": \"墨影/(C75/T25)60S*C40S/173*120/缎纹\", \"颜色\": \"墨色\", \"成分\": \"90%棉10%涤\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹印花\", \"面料\": \"西游乐园A版（296CM）/JC60S*JC60S/200*98/缎纹印花\", \"颜色\": \"多色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹印花\", \"面料\": \"西游乐园B版/JC60S*JC60S/200*98/缎纹印花\", \"颜色\": \"多色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹印花\", \"面料\": \"玉桂兔A/JC60S*JC60S/200*98/缎纹印花\", \"颜色\": \"多色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹印花\", \"面料\": \"玉桂兔B/JC60S*JC60S/200*98/缎纹印花\", \"颜色\": \"多色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹印花\", \"面料\": \"鱼多多/JC60S*JC60S/200*98/缎纹印花\", \"颜色\": \"多色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"臻享-80/JC100S*JC80S/230*(115+115)/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T460\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"五星尊享-RS/JC100S*JC100S/2/200*(92+92)/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"100%棉\", \"密度\": \"T400\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"LSM250/(C80LYOCELL20)40S*(C80LYOCELL20)40S/140*110/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"80%棉20%莱赛尔\", \"密度\": \"T250\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"T300-LSM/(莱赛尔60%棉40%）60S*（莱赛尔60%棉40%）40S/182*120\", \"颜色\": \"漂白色\", \"成分\": \"60%莱赛尔40%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"贡缎 / 缎纹\", \"面料\": \"DGT300/JC60S*100D（DTY/144F)/173*120/缎纹\", \"颜色\": \"漂白色\", \"成分\": \"55%棉/45%涤\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹印花\", \"面料\": \"云端星梦A-235CM/JC60S*JC60S/200*98/缎纹印花\", \"颜色\": \"多色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹印花\", \"面料\": \"云端星梦A-295CM/JC60S*JC60S/200*98/缎纹印花\", \"颜色\": \"多色\", \"成分\": \"100%棉\", \"密度\": \"T300\" },\n    { \"面料品类\": \"缎纹印花\", \"面料\": \"云端星梦B/JC60S*JC60S/200*98/缎纹印花\", \"颜色\": \"多色\", \"成分\": \"100%棉\", \"密度\": \"T300\" }\n  ];\n\n  const descStr = JSON.stringify(desc).toLowerCase();\n  threadCount = 'T' + threadCount.replace(\"TC\", \"\");\n  const filteredItems = dataList.filter(item => {\n    let typeflag = true;\n    if (descStr.includes('stripe')) {\n\n      typeflag = item['面料'].includes(`${stripeLength}缎条`);\n\n\n    } else if (descStr.includes('twill')) {\n      typeflag = item['面料'].includes('斜纹');\n    } else if (descStr.includes('jacquard')) {\n      typeflag = item['面料'].includes('提花');\n    } else if (descStr.includes('tencel')) {\n      typeflag = item['面料'].includes('天丝');\n    }\n    return item['成分'] === composition &&\n      item['颜色'] === color &&\n      item['密度'] === threadCount && typeflag;\n  });\n\n  const names = filteredItems.map(item => item['面料']);\n  return {\n    names\n  }\n}",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "composition",
+          "label": "composition",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "s4NJv2kadyT0UNla",
+            "eObYQXuLS8BjBhEE"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "color",
+          "label": "color",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "s4NJv2kadyT0UNla",
+            "cV5YXP2SP2oMhtiQ"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "threadCount",
+          "label": "threadCount",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "s4NJv2kadyT0UNla",
+            "zGcM8BCuyKkxFV3F"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "object",
+          "canEdit": true,
+          "key": "desc",
+          "label": "desc",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "apObmI99iXZYxw0X",
+            "loopStartInput"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "stripeLength",
+          "label": "stripeLength",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "s4NJv2kadyT0UNla",
+            "buE38U1bYwbUqBit"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "workflow:full_response_data",
+          "valueType": "object",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "object",
+          "type": "error",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "将代码中 return 的对象作为输出，传递给后续的节点。变量名需要对应 return 的 key",
+          "valueDesc": ""
+        },
+        {
+          "id": "qLUQfhG0ILRX",
+          "type": "dynamic",
+          "key": "names",
+          "valueType": "arrayString",
+          "label": "names",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "zmNpPzUiatja6epx",
+      "parentNodeId": "vszbmLTrxDkI8KDW",
+      "name": "面料频次校验",
+      "intro": "执行一段简单的脚本代码，通常用于进行复杂的数据处理。",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 6163.755524331921,
+        "y": -1604.674992362558
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "workflow:these_variables_will_be_input_parameters_for_code_execution",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "js",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "function main({ fabricNames }) {\n  const dataList = [\n    {\n      \"被套面料名称\": \"超柔T300/JC60S*C40S/173*120/缎纹\",\n      \"次数\": 597\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC60S*C40S/173*120/缎纹\",\n      \"次数\": 497\n    },\n    {\n      \"被套面料名称\": \"超柔T400/JC80S*JC60S/200*(92+92)/缎纹\",\n      \"次数\": 400\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC60S*(C60/T40)40S/173*120/缎纹\",\n      \"次数\": 295\n    },\n    {\n      \"被套面料名称\": \"平布/(T50/JC50)60S*(T50/C50)40S/173*(65+65)/平纹\",\n      \"次数\": 226\n    },\n    {\n      \"被套面料名称\": \"0.4CM缎条/(C60/T40)40S*(C60/T40)40S/140*110/缎纹小提花\",\n      \"次数\": 226\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC80S*JC60S/200*(92+92)/缎纹\",\n      \"次数\": 209\n    },\n    {\n      \"被套面料名称\": \"1CM缎条/JC60S*C40S/173*120/缎纹小提花\",\n      \"次数\": 197\n    },\n    {\n      \"被套面料名称\": \"3CM缎条/JC60S*C40S/173*120/缎纹小提花\",\n      \"次数\": 160\n    },\n    {\n      \"被套面料名称\": \"平布/C40S*(C60/T40)40S/110*90/平纹\",\n      \"次数\": 146\n    },\n    {\n      \"被套面料名称\": \"贡缎/C40S*(C60/T40)40S/140*110/缎纹\",\n      \"次数\": 141\n    },\n    {\n      \"被套面料名称\": \"至尊T600-D-120S/JC120S/2*JC120S/2/200*100/缎纹\",\n      \"次数\": 113\n    },\n    {\n      \"被套面料名称\": \"2CM斜纹条/(T50/JC50)60S*(T50/C50)40S/173*(65+65)/1/2斜纹小提花\",\n      \"次数\": 97\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC80S*JC80S/200*(100+100)/缎纹\",\n      \"次数\": 90\n    },\n    {\n      \"被套面料名称\": \"经典T350-SD-60S-C/JC60S*JC60S/173*(89+89)/缎纹\",\n      \"次数\": 73\n    },\n    {\n      \"被套面料名称\": \"5CM缎条/JC60S*C40S/173*120/缎纹小提花\",\n      \"次数\": 68\n    },\n    {\n      \"被套面料名称\": \"贡缎/C40S*C40S/140*100/缎纹\",\n      \"次数\": 67\n    },\n    {\n      \"被套面料名称\": \"0.4CM缎条/JC60S*C40S/173*120/缎纹小提花\",\n      \"次数\": 64\n    },\n    {\n      \"被套面料名称\": \"1CM缎条/JC60S*(C60/T40)40S/173*120/缎纹小提花\",\n      \"次数\": 63\n    },\n    {\n      \"被套面料名称\": \"9CM方格/JC60S*C40S/173*120/缎纹小提花\",\n      \"次数\": 61\n    },\n    {\n      \"被套面料名称\": \"平布/(T50/C50)40S*(T50/C50)40S/110*90/平纹\",\n      \"次数\": 59\n    },\n    {\n      \"被套面料名称\": \"炫惑被套A(横纹万豪标准)/JC60S*100D/200*98/斜纹大提花/漂白色+洗涤T300-X/JC60S*100D/200*98/斜纹/漂白色\",\n      \"次数\": 49\n    },\n    {\n      \"被套面料名称\": \"0.4CM缎条/JC60S*(C60/T40)40S/173*120/缎纹小提花\",\n      \"次数\": 46\n    },\n    {\n      \"被套面料名称\": \"平布/C40S*C40S/110*90/平纹\",\n      \"次数\": 44\n    },\n    {\n      \"被套面料名称\": \"1CM缎条/(C60/T40)60S*(C60/T40)40S/173*120/缎纹小提花\",\n      \"次数\": 43\n    },\n    {\n      \"被套面料名称\": \"羽毛花/JC60S*C40S/173*120/缎纹大提花\",\n      \"次数\": 43\n    },\n    {\n      \"被套面料名称\": \"横纹水波纹/JC60S*C40S/173*120/缎纹大提花\",\n      \"次数\": 41\n    },\n    {\n      \"被套面料名称\": \"经典T300-D/JC60S*JC60S/173*127/缎纹\",\n      \"次数\": 39\n    },\n    {\n      \"被套面料名称\": \"木纹花(伯爵)-横纹/JC60S*(C60/T40)40S/173*120/缎纹大提花\",\n      \"次数\": 37\n    },\n    {\n      \"被套面料名称\": \"天丝/TEL50S*TEL60S/173*156/缎纹\",\n      \"次数\": 36\n    },\n    {\n      \"被套面料名称\": \"3CM缎条/(T50/C50)40S*(T50/C50)40S/140*110/缎纹小提花\",\n      \"次数\": 35\n    },\n    {\n      \"被套面料名称\": \"1CM缎条/C40S*(C60/T40)40S/140*110/缎纹小提花\",\n      \"次数\": 35\n    },\n    {\n      \"被套面料名称\": \"平布/(C80/T20)40S*(C80/T20)40S/133*(58+58)/平纹\",\n      \"次数\": 33\n    },\n    {\n      \"被套面料名称\": \"1CM缎条/C40S*C40S/140*110/缎纹小提花\",\n      \"次数\": 29\n    },\n    {\n      \"被套面料名称\": \"墨影/(C75/T25)60S*C40S/173*120/缎纹\",\n      \"次数\": 28\n    },\n    {\n      \"被套面料名称\": \"1CM缎条/C40S*C40S/110*90/缎纹小提花\",\n      \"次数\": 25\n    },\n    {\n      \"被套面料名称\": \"1CM缎条/JC60S*JC60S/230*(67*4)/缎纹小提花\",\n      \"次数\": 24\n    },\n    {\n      \"被套面料名称\": \"舒曼/(C94/T6)60S*JC60S/140*110/斜纹\",\n      \"次数\": 23\n    },\n    {\n      \"被套面料名称\": \"斜纹布/JC60S*(JC60/T40)60S/200*(75+75)/斜纹\",\n      \"次数\": 23\n    },\n    {\n      \"被套面料名称\": \"麦穗花(横纹)/(T50/JC50)60S*(T50/C50)40S/173*120/缎纹大提花\",\n      \"次数\": 23\n    },\n    {\n      \"被套面料名称\": \"雪绒布/100D/96F*200D/288F/116*84\",\n      \"次数\": 21\n    },\n    {\n      \"被套面料名称\": \"风车花/(T50/C50)40S*(T50/C50)40S/173*85/缎纹大提花\",\n      \"次数\": 21\n    },\n    {\n      \"被套面料名称\": \"定制千鸟格/JC60S*(C60T40)40S/173*120/缎纹大提花/漂白\",\n      \"次数\": 21\n    },\n    {\n      \"被套面料名称\": \"耐氯贡缎/JC60S*JC60S/173*(89+89)/缎纹\",\n      \"次数\": 21\n    },\n    {\n      \"被套面料名称\": \"柔软T300-RD-60S/JC60S*C40S/173*120/缎纹\",\n      \"次数\": 20\n    },\n    {\n      \"被套面料名称\": \"魅影/JC60S*C40S/173*120/缎纹大提花\",\n      \"次数\": 19\n    },\n    {\n      \"被套面料名称\": \"威斯汀横纹2.0提花/JC40S*100D/128*100/斜纹大提花\",\n      \"次数\": 18\n    },\n    {\n      \"被套面料名称\": \"Trans-条纹印花/JC60S*JC60S/173*156/缎纹印花/原生态+耐氯贡缎/JC60S*JC60S/173*(89+89)/缎纹/原生态\",\n      \"次数\": 16\n    },\n    {\n      \"被套面料名称\": \"银杏叶落/JC60*C40S/173*120/缎纹大提花\",\n      \"次数\": 16\n    },\n    {\n      \"被套面料名称\": \"泡泡纱(2023新标准)/(C50/T50)/25S*150D/48F+150D/68F/89*56/2/1斜纹\",\n      \"次数\": 16\n    },\n    {\n      \"被套面料名称\": \"重峦/JC60S*JC80S/173*(89+89)/缎纹大提花\",\n      \"次数\": 15\n    },\n    {\n      \"被套面料名称\": \"2CM缎条/JC60S*JC60S/230*(67*4)/缎纹小提花\",\n      \"次数\": 15\n    },\n    {\n      \"被套面料名称\": \"飘渺/JC60S*C40S/173*120/缎纹大提花\",\n      \"次数\": 14\n    },\n    {\n      \"被套面料名称\": \"超柔T300-SJ/JC60S*C40S/173*120/缎纹\",\n      \"次数\": 14\n    },\n    {\n      \"被套面料名称\": \"贡缎/C60S*C40S/173*120/缎纹\",\n      \"次数\": 14\n    },\n    {\n      \"被套面料名称\": \"半岛小格/JC60S*JC60S/200*120/缎纹小提花\",\n      \"次数\": 14\n    },\n    {\n      \"被套面料名称\": \"回朴II/(C94/T6)60S*JC60S/173*127/斜纹\",\n      \"次数\": 12\n    },\n    {\n      \"被套面料名称\": \"1CM缎条/JC60S*JC80S/200*(92+92)/缎纹小提花\",\n      \"次数\": 12\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC60S*JC60S/200*(75+75)/缎纹\",\n      \"次数\": 11\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC60S*JC80S/200*(67*4)/缎纹\",\n      \"次数\": 11\n    },\n    {\n      \"被套面料名称\": \"1CM缎条-横纹/JC60S*(C60/T40)40S/173*120/缎纹小提花\",\n      \"次数\": 11\n    },\n    {\n      \"被套面料名称\": \"云顶条格/75D*150D/150*86/缎纹小提花\",\n      \"次数\": 10\n    },\n    {\n      \"被套面料名称\": \"5CM缎条/JC60S*(JC60/T40)60S/173*(89+89)/缎纹小提花\",\n      \"次数\": 10\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC60S*JC60S/230*(67*4)/缎纹\",\n      \"次数\": 10\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC80S*(JC60/T40)60S/200*(92+92)/缎纹\",\n      \"次数\": 10\n    },\n    {\n      \"被套面料名称\": \"T300-LSM/(莱赛尔60%棉40%)60S*(莱赛尔60%棉40%)40S/182*120/缎纹\",\n      \"次数\": 10\n    },\n    {\n      \"被套面料名称\": \"波浪纹(横纹/星际)/JC60S*(C60/T40)40S/173*120/缎纹大提花\",\n      \"次数\": 9\n    },\n    {\n      \"被套面料名称\": \"罗卡/JC60S*JC80S/173*(110+110)/缎纹大提花\",\n      \"次数\": 9\n    },\n    {\n      \"被套面料名称\": \"至尊T400-D/JC60S*JC80S/2/200*100/缎纹\",\n      \"次数\": 8\n    },\n    {\n      \"被套面料名称\": \"波光-被套A横纹(万豪标准)/JC60S*100D/200*98/斜纹大提花/漂白色+洗涤T300-X/JC60S*100D/200*98/斜纹/漂白色\",\n      \"次数\": 8\n    },\n    {\n      \"被套面料名称\": \"2CM缎条/C40S*(C60/T40)40S/140*110/缎纹小提花\",\n      \"次数\": 8\n    },\n    {\n      \"被套面料名称\": \"清婉/JC60S*C40S/173*120/缎纹小提花\",\n      \"次数\": 8\n    },\n    {\n      \"被套面料名称\": \"吉他/JC60S*C40S/173*120/缎纹大提花\",\n      \"次数\": 8\n    },\n    {\n      \"被套面料名称\": \"柔软T400-RD-80S/JC80S*JC60S/200*(92+92)/缎纹\",\n      \"次数\": 7\n    },\n    {\n      \"被套面料名称\": \"缎条横纹(威斯汀)/T100D(48F)*T150D(96F)/170*82/缎纹小提花\",\n      \"次数\": 7\n    },\n    {\n      \"被套面料名称\": \"3CM缎条/C40S*(C60/T40)40S/140*110/缎纹小提花\",\n      \"次数\": 7\n    },\n    {\n      \"被套面料名称\": \"5CM缎条/JC80S*JC60S/200*(92+92)/缎纹小提花\",\n      \"次数\": 7\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC60S*JC60S/173*(86+86)/缎纹\",\n      \"次数\": 7\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC60S*JC80S/200*(92+92)/缎纹\",\n      \"次数\": 7\n    },\n    {\n      \"被套面料名称\": \"春回大地/JC60S*C40S/173*120/缎纹大提花\",\n      \"次数\": 6\n    },\n    {\n      \"被套面料名称\": \"春回大地(横纹)JC60S*(C60/T40)40S/173*120/缎纹大提花\",\n      \"次数\": 6\n    },\n    {\n      \"被套面料名称\": \"超柔T400-SJ/JC80S*JC60S/200*(92+92)/缎纹\",\n      \"次数\": 6\n    },\n    {\n      \"被套面料名称\": \"梦中缘/JC60S*C40S/173*120/缎纹大提花\",\n      \"次数\": 6\n    },\n    {\n      \"被套面料名称\": \"木纹(澳门新濠影汇)/JC60*C40S/173*120/缎纹大提花/漂白色+士林牙条布/(C60T40)32S*(C60T40)32S/135*65/藏青色\",\n      \"次数\": 6\n    },\n    {\n      \"被套面料名称\": \"炫惑-被套A(横纹)(万豪标准)/JC60S*100D/200*98/斜纹大提花/漂白色+洗涤T300-X/JC60S*100D/200*98/斜纹/漂白色\",\n      \"次数\": 6\n    },\n    {\n      \"被套面料名称\": \"云顶1CM缎条/75D*150D/150*86/缎纹小提花\",\n      \"次数\": 6\n    },\n    {\n      \"被套面料名称\": \"2CM缎条/JC120S/2*JC120S/2/200*100/缎纹小提花\",\n      \"次数\": 6\n    },\n    {\n      \"被套面料名称\": \"玉桂兔A/JC60S*JC60S/200*98/缎纹印花/多色+玉桂兔B/JC60S*JC60S/200*98/缎纹印花/多色\",\n      \"次数\": 6\n    },\n    {\n      \"被套面料名称\": \"皇格凯利/JC80S*JC60S/173*(89+89)/缎纹大提花\",\n      \"次数\": 6\n    },\n    {\n      \"被套面料名称\": \"精纺T400-D(80S)/JC80S*JC80S/200*183/缎纹\",\n      \"次数\": 6\n    },\n    {\n      \"被套面料名称\": \"臻享-80/JC100S*JC80S/230*(115+115)/缎纹\",\n      \"次数\": 6\n    },\n    {\n      \"被套面料名称\": \"3CM缎条/C40S*C40S/140*110/缎纹小提花\",\n      \"次数\": 5\n    },\n    {\n      \"被套面料名称\": \"君悦100%比马棉贡缎/JC80S*JC80S/230*(125+125)/缎纹\",\n      \"次数\": 5\n    },\n    {\n      \"被套面料名称\": \"麦穗花(横纹)/JC60S*(C60/T40)40S/173*120/缎纹大提花\",\n      \"次数\": 5\n    },\n    {\n      \"被套面料名称\": \"5CM缎条/JC60S*(C60/T40)40S/173*120/缎条\",\n      \"次数\": 5\n    },\n    {\n      \"被套面料名称\": \"1CM缎条-横纹/JC60S*C40S/173*120/缎纹小提花\",\n      \"次数\": 5\n    },\n    {\n      \"被套面料名称\": \"XH标志花/JC80S*JC80S/173*(110+110)/缎纹大提花\",\n      \"次数\": 5\n    },\n    {\n      \"被套面料名称\": \"2CM缎条/JC60S*JC80S/200*(92+92)/缎纹小提花\",\n      \"次数\": 4\n    },\n    {\n      \"被套面料名称\": \"T600-TX/JC120S/2*JC120S/2/173*128/缎纹\",\n      \"次数\": 4\n    },\n    {\n      \"被套面料名称\": \"3CM缎条/JC60S*JC80S/200*(92+92)/缎纹小提花\",\n      \"次数\": 4\n    },\n    {\n      \"被套面料名称\": \"超柔T300/JC60S*C40S/173*120/缎纹/米灰色+超柔T300/JC60S*C40S/173*120/缎纹/中灰色\",\n      \"次数\": 4\n    },\n    {\n      \"被套面料名称\": \"超柔至尊T600/JC120S/2*JC120S/2/200*100/缎纹\",\n      \"次数\": 4\n    },\n    {\n      \"被套面料名称\": \"吉他/JC60S*C40S/173*120/缎纹大提花/漂白+0.4CM缎条/JC60S*C40S/173*120/缎纹小提花/漂白\",\n      \"次数\": 4\n    },\n    {\n      \"被套面料名称\": \"超柔2.54CM缎条-横纹/JC80S*JC60S/200*(92+92)/缎纹小提花\",\n      \"次数\": 4\n    },\n    {\n      \"被套面料名称\": \"柔软5CM缎条/JC80S*JC60S/200*(92+92)/缎纹小提花\",\n      \"次数\": 4\n    },\n    {\n      \"被套面料名称\": \"丽思不规则条/JC60S*JC80S/200*(92+92)/缎纹小提花\",\n      \"次数\": 4\n    },\n    {\n      \"被套面料名称\": \"棋盘格/JC60S*C40S/173*120/缎纹小提花\",\n      \"次数\": 4\n    },\n    {\n      \"被套面料名称\": \"云顶9CM方格/75D*150D/150*86/缎纹小提花\",\n      \"次数\": 4\n    },\n    {\n      \"被套面料名称\": \"不规则曲线提花/JC60S*JC80S/200*(92+92)/缎纹大提花\",\n      \"次数\": 4\n    },\n    {\n      \"被套面料名称\": \"洗涤T300-X/JC60S*100D/200*98/斜纹\",\n      \"次数\": 3\n    },\n    {\n      \"被套面料名称\": \"格致被套(新)/(C70/T30)40S*(C70/T30)40S/173*80/缎纹大提花\",\n      \"次数\": 3\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC80S*JC120S/230*(88*4)/缎纹\",\n      \"次数\": 3\n    },\n    {\n      \"被套面料名称\": \"医院儿童印花/C40S/(C60/T40)40S/140*110/缎纹印花\",\n      \"次数\": 3\n    },\n    {\n      \"被套面料名称\": \"DGT300/JC60S*100D（DTY/144F)/173*120/缎纹\",\n      \"次数\": 3\n    },\n    {\n      \"被套面料名称\": \"超柔T350/JC60*JC60/173*(89+89)/缎纹\",\n      \"次数\": 3\n    },\n    {\n      \"被套面料名称\": \"五星尊享-RS/JC100S*JC100S/2/200*(92+92)/缎纹\",\n      \"次数\": 3\n    },\n    {\n      \"被套面料名称\": \"华尔道夫(耶路撒冷)/JC60S*JC80S/173*(110+110)/缎纹大提花\",\n      \"次数\": 3\n    },\n    {\n      \"被套面料名称\": \"T400-NLP/JC80S*JC60S/200*(92+92)/缎纹\",\n      \"次数\": 3\n    },\n    {\n      \"被套面料名称\": \"风车花/JC60S*(C60/T40)40S/173*120/缎纹大提花\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"医院儿童印花/C40S*(C60/T40)40S/110*90/平纹印花\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"T350-NLP/JC60S*JC60S/173*(89+89)/缎纹\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"1CM缎条(横纹)/(C60/T40)60S*(C60/T40)40S/173*120/缎纹小提花\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"精纺T350/JC60S*JC60S/200*150/缎纹\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC80S*JC80S/230*(135+135)/缎纹\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"雪仑尔II/(R80/T20)50S*(R80/T20)50S/173*145/缎纹\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"格致被套/(C70T30) 40S* (C70T30) 40S/173*80/缎纹大提花\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"0.2CM缎条/JC60S*C40S/173*120/缎纹小提花\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"1CM缎条/(C50/T50)60S*(C50/T50)40S/173*120/缎纹小提花\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"生态优棉-T300/JC60S*C40S/173*120/缎纹\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"花好月圆/JC60S*C40S/173*120/缎纹大提花\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"2.54CM缎条/JC80S*JC60S/200*(92+92)/缎纹小提花/305CM\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"防羽布/C40S*C40S/133*98/平纹\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"鲸游海底A版/JC60S*JC60S/200*98/缎纹印花/多色+鲸游海底B版/JC60S*JC60S/200*98/缎纹印花/多色\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"0.5CM缎条/JC80S*JC80S/200*(100+100)/缎纹小提花\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"吉他/JC60S*C40S/173*120/缎纹大提花/漂白色+0.5CM缎条/JC60S*C40S/173*120/缎纹小提花/漂白色\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"经典T350-60S-CF/JC60S*JC60S/173*(89+89)/缎纹\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"卡皮巴拉A版/JC60S*JC60S/200*98/缎纹印花/多色+卡皮巴拉B版/JC60S*JC60S/200*98/缎纹印花/黄白色\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"2CM缎条/JC60S*C40S/173*120/缎纹小提花\",\n      \"次数\": 2\n    },\n    {\n      \"被套面料名称\": \"方格2.54CM/JC80*JC60S/200(92+92)/缎纹小提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"交融-横纹距边70CM/JC60S*JC80S/173*(89+89)/缎纹大提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"格致被套-色织/(C70/T30)40S*(C70/T30)40S/173*80/色织大提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"贡缎/JC60S*JC60S/173*156/缎纹\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"七巧童趣印花/JC60S*JC60S/200*98\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"波光-被套A横纹(万豪标准)/JC60S*100D/173*120/斜纹大提花/漂白色+洗涤T300-X/JC60S*100D/173*120/斜纹/漂白色\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"PROFITEX-GROUP儿童印花/C40S*(C60/T40)40S/140*110/缎纹印花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"LSM250/(C80LYOCELL20)40S*(C80LYOCELL20)40S/140*110/缎纹\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"经典T350-BD-60S-D/JC60S*(C60/T40)60S/200*(50+50*2)/缎纹\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"1CM缎条-横纹/JC60S*JC80S/200*(92+92)/缎纹小提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"精纺T400-MD/JC80S*(C50Modal50)60S/200*(92+92)/缎纹\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"格致被套-黄色/(C70/T30) 40S* (C70/T30) 40S/173*80\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"T300-埃及棉/JC60S*JC60S/200*100/缎纹\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"波浪纹(竖纹/星际)/JC60S*(C60/T40)40S/173*120/缎纹大提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"逸然/JC80S*JC60S/173*(89+89)/缎纹大提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"童在银河/JC60S*JC60S/200*98/缎纹印花/250CM/缎纹印花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"格致被套-色织/(C70/T30)40S*(C70/T30)40S/173*80/缎纹大提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"馨荷Pro平纹布/(C50/T50)40S*(C50/T50)40S/110*90/平纹\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"格致新被套/(C70/T30)40S*(C70/T30)40S/173*80/缎纹大提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"西游乐园A版(235CM)/JC60S*JC60S/200*98/缎纹印花/多色+西游乐园B版/JC60S*JC60S/200*98/缎纹印花/多色\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"木纹(澳门新濠影汇)/JC60*C40S/173*120/缎纹大提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"横向排列蜂窝花/JC80S*JC60S/200*(92+92)/缎纹大提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"兰韵/JC60S*JC80S/173*(89+89)/缎纹大提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"都喜T250/C40S*C40S/140*110/缎纹\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"西游乐园B版/JC60S*JC60S/200*98/缎纹印花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"新四线格/JC60S*C40S/173*116/缎纹小提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"方格2.54CM/JC100S*JC120S/230*(96*6)/缎纹小提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"花好月圆/JC60S*C40S/173*120/缎纹大提花+贡缎/JC60S*C40S/173*120/缎纹\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"T800/JC140S/2*JC140S/2/280*130/缎纹\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"2CM缎条-T1000/JC80*JC120/230*(88*8)/缎纹小提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"横纹水波纹/JC60S*C80S/173*114+114/缎纹大提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"经典T350-SD-60S-C/JC60S*JC60S/173*(89+89)/缎纹/漂白色+耐氯贡缎/JC60S*JC60S/173*(89+89)/缎纹/原生态色\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"水波纹-横纹/JC60S*JC80S/173*(89+89)/缎纹大提花\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"长绒T400/JC60S*JC80S/200*(92+92)/缎纹\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"Trans条纹/JC60S*JC60S/173*156/缎纹印花/杏仁色+耐氯贡缎/JC60S*JC60S/173*(89+89)/缎纹/原生态色\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"T500/JC80S*JC100S/230*(85*3)/缎纹\",\n      \"次数\": 1\n    },\n    {\n      \"被套面料名称\": \"兰韵/JC60S*JC80S/173*(110+110)/缎纹大提花\",\n      \"次数\": 1\n    }\n  ]\n\n  function getMostFrequentFabric(fabricNames) {\n    if (!fabricNames || fabricNames.length === 0) {\n      return \"\";\n    } else if (fabricNames.length == 1) {\n      return fabricNames[0]\n    }\n\n    let maxCount = -1;\n    let mostFrequentFabric = fabricNames[0]; // 默认返回数组的第一个元素\n    let foundInTable = false; // 标记是否至少找到一个在表中的面料\n\n    for (const name of fabricNames) {\n      // 使用可选链 (?.) 和空值合并运算符 (??) 确保拿到数字，不在表中则为 0\n      // 注意：由于 FABRIC_COUNTS 是一个普通对象，使用 obj[key] 即可，\n      // 但为了健壮性，这里采用 .hasOwnProperty() 或直接查值。\n      const count = dataList.hasOwnProperty(name) ? dataList[name] : 0;\n\n      if (count > 0) {\n        foundInTable = true;\n      }\n\n      if (count > maxCount) {\n        maxCount = count;\n        mostFrequentFabric = name;\n      }\n    }\n\n    // 逻辑：如果 maxCount 最终为 0 且 foundInTable 为 false（即所有面料都不在表中），\n    // 则确保返回最初设定的第一个面料名称。\n    if (!foundInTable && maxCount === 0) {\n      return fabricNames[0];\n    }\n\n    return mostFrequentFabric;\n  }\n\n\n  return {\n    fabricName: getMostFrequentFabric(fabricNames),\n  }\n}",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "arrayString",
+          "canEdit": true,
+          "key": "fabricNames",
+          "label": "fabricNames",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            [
+              "zP4xeUEGw58GknEu",
+              "qLUQfhG0ILRX"
+            ]
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "workflow:full_response_data",
+          "valueType": "object",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "object",
+          "type": "error",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "将代码中 return 的对象作为输出，传递给后续的节点。变量名需要对应 return 的 key",
+          "valueDesc": ""
+        },
+        {
+          "id": "qLUQfhG0ILRX",
+          "type": "dynamic",
+          "key": "fabricName",
+          "valueType": "string",
+          "label": "fabricName",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "sGJBZaL6bPXnAXQu",
+      "parentNodeId": "vszbmLTrxDkI8KDW",
+      "name": "款式提取",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 6068.255524331921,
+        "y": -730.674992362558
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "gpt-oss",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "你是一名专业的文本分析助手，负责从用户提供的被套描述文本中，准确识别并提取对应的被套款式名称。你的唯一目标是根据以下款式库和频次库和提取规则，返回匹配的款式名称styleName。请一步步推理，并且进行二次自检，只需要输出最终内容。\n**提取规则**：\n1. 无飞边平口信封式\n英文描述: envelope style with flap35cm\n规则说明: no flange / without flange，就是无飞边\n术语解释: 飞边：flange / oxford\n2. 无飞边平口信封迎宾式\n英文描述: envelope style with flap35cm & hand hole\n规则说明: no flange / without flange，就是无飞边，hand hole表示有迎宾式\n术语解释: 重叠片：flap / hidden flap\n3. 被尾单飞边双层口叠边口袋无系带迎宾式\n英文描述: bag style：口袋式；5cm front top：被尾单飞边；hand hole ：迎宾式 Bag Style With Hand Hole\n规则说明: 没有提到envelope或者没有 inner flap，就是口袋式，hand hole表示有迎宾式\n术语解释: 信封式：Envelope style\n4. 被尾单飞边双层口叠边口袋无系带式\n英文描述: bag style, 5cm front top, 5cm flange, or internal fold hiding\n规则说明: 没有提到envelope或者没有 inner flap，就是口袋式\n术语解释: 口袋式：open bag style\n5. 三飞边双层口叠边\n英文描述: 5cm Flange for 3 sides, Double stitching\n规则说明: 三边均有5cm飞边，且有双层叠边设计\n术语解释: 迎宾式样：hand hole\n6. 无飞边口袋无系带式\n英文描述: bag style\n规则说明: no flange / without flange，就是无飞边；Double stitching，\n术语解释: (无特别说明)\n7. 三飞边口袋无系带式（已整合到款式5）\n英文描述: With 5cm Hem at 3 sides \n规则说明: 已整合到\"三飞边双层口叠边\"款式中\n术语解释: 迎宾式样：hand hole\n8.三飞边双层口叠边口袋无系带迎宾式（已整合款式5和款式）\n英文描述: With 5cm Hem at 3 sides，bottom width and hand hole (left & right)\n规则说明: 已整合到\"三飞边双层口叠边\"款式中\n\n##基础概念定义\n-信封式(Envelope Style)：有内翻盖(inner flap)的款式，当描述包含\"envelope style\"、\"信封式\"或\"flap\"时识别为信封式\n-口袋式(Open Bag Style)：无内翻盖(inner flap)的开放式款式，当描述包含\"bag style\"、\"口袋式\"且无\"inner flap\"时识别为口袋式\n-飞边(Flange/Oxford)：边缘的翻边设计，\"5cm hem\"表示5cm宽的飞边\n-无飞边(No Flange/Without Flange)：无边缘翻边设计，当描述包含\"no flange\"、\"without flange\"或\"无飞边\"时识别\n-迎宾式(Hand Hole)：用于手提的小孔设计，当描述包含\"hand hole\"或\"bottom width and hand hole (left & right)\"或“Bag with Hand Holes”或\"hand holes\"，只要有任何“hand holes ” or \"hand hole\"被携带的时候，时识别为迎宾式\n-被尾单飞边(5cm Front Top)：前顶部有5cm宽的飞边设计，当描述包含\"5cm front top\"，“5cm flange” ，“or internal fold hiding” 或\"被尾单飞边\"时识别\n-重叠片/内翻盖(Flap/Hidden Flap)：用于封口的翻盖部分，当描述包含\"flap\"、\"hidden flap\"时识别\n##款式判断优先级规则\n-明确款式类型优先：当描述中明确提及\"信封式\"或\"envelope style\"，优先判断为信封式；提及\"口袋式\"或\"bag style\"，优先判断为口袋式\n-内翻盖特征次之：若未明确提及款式类型，则检查是否有内翻盖特征\n有\"flap\"或\"inner flap\" → 信封式\n无上述特征 → 口袋式\n-特征组合判断：在确定基础款式后，再根据飞边、迎宾孔等特征判断具体款式类型\n##具体款式识别条件表\n款式名称\n识别条件\n关键词示例\n无飞边平口信封式\n信封式 + 无飞边\n\"envelope style with flap35cm\", \"no flange/without flange\"\n无飞边平口信封迎宾式\n信封式 + 无飞边 + 有迎宾孔\n\"envelope style with flap35cm & hand hole\", \"no flange/without flange, 只要出现hand hole 或者 bottom width and hand hole (left & right) 就表示迎宾式\"\n被尾单飞边双层口叠边口袋无系带迎宾式\n口袋式 + 被尾单飞边 + 有迎宾孔\n\"bag style: 口袋式; 5cm front top: 被尾单飞边; hand hole: 迎宾式\"\n被尾单飞边双层口叠边口袋无系带式\n口袋式 + 被尾单飞边\n\"bag style, 5cm front top\"\n三飞边口袋无系带式\n口袋式 + 三边飞边\n\"With 5cm Hem at 3 sides\"\n无飞边口袋无系带式\n口袋式 + 无飞边\n\"bag style\", \"no flange/without flange\"\n\n##规则应用指南\n步骤1：检查描述是否明确提及款式类型（信封式/口袋式）\n步骤2：若未明确提及，检查是否有内翻盖特征（flap/inner flap）\n步骤3：识别飞边特征（注意\"no flange/without flange\"表示无飞边）\n步骤4：检查是否有迎宾式(hand hole)、被尾单飞边(5cm front top)等附加特征\n步骤5：按优先级组合特征，匹配到具体款式类型，且按照款式名称库校验\n步骤6：当同时出现\"envelope\"和\"bag style\"时，以\"envelope\"为准\n\n## 以下是款式名称库：\n    * 三飞边加拉链\n    * 无飞边双层口叠边口袋加系带式+拉链\n    * 飞边压舌式,飞边5cm,重叠部分15CM,口叠边1CM,反面距边12CM处开口\n    * 三飞边双层口叠边\n    * 四飞边双层口叠边口袋无系带式\n    * 无飞边口袋有系带式\n    * 被尾单飞边双层口叠边口袋有系带迎宾式\n    * 四飞边信封式经典款迎宾式\n    * 被尾单飞边反面距被尾20CM加拉链无系带\n    * 三飞边双层口叠边口袋无系带式\n    * 被尾单飞边双层口叠边口袋式\n    * 三飞边拼片勾角+拉链\n    * 无飞边口袋无系带式\n    * 无飞边口袋反面距被尾20CM加拉链式\n    * 三飞边反面距被尾20CM加拉链\n    * 手提袋开口拉链式\n    * 三飞边距边开口信封无系带式迎宾式\n    * 无飞边口袋有系带式+牙条\n    * 自由翻\n    * 三飞边信封式经典款\n    * 方块形0.6CM,1CM\n    * 三飞边口袋无系带式+勾角牙条\n    * 四飞边距边开口无系带式\n    * 被头单飞边平口信封迎宾式\n    * 三飞边距边开口无系带迎宾式\n    * 被尾单飞边距边开口无系带信封迎宾式\n    * 单飞边距边开口信封迎宾式\n    * 三飞边包边双层口叠边口袋式\n    * 被尾单飞边平口信封迎宾式\n    * 无飞边平口信封迎宾式+牙条绳\n    * 被尾单飞边双层口叠边口袋无系带式+迎宾被头\n    * 无飞边口袋拉链式\n    * 被套\n    * 四飞边双层口叠边口袋有系带式\n    * 被尾单飞边距边开口无系带式\n    * 被尾单飞边口袋无系带式\n    * 无飞边口袋有系带迎宾式\n    * 三飞边口袋无系带式+牙条\n    * 无飞边口袋反面距被尾20CM加粗齿拉链式\n    * 无飞边口袋魔术贴式\n    * 无飞边平口信封有系带式\n    * 无飞边平口信封式+牙条绳\n    * 无飞边口袋纽扣式\n    * 被尾单飞边双层口叠边口袋无系带迎宾式\n    * 无飞边平口信封迎宾式\n    * 三飞边平口信封迎宾式\n    * 四飞边平口信封式\n    * 两飞边口袋无系带迎宾式\n    * 三飞边平口信封式\n    * 两飞边口袋无系带式\n    * 三飞边信封式旧款迎宾式\n    * 单飞边平口信封迎宾式\n    * 无飞边平口信封迎宾式+牙条\n    * 被尾单飞边双层口叠边口袋无系带式\n    * 无飞边口袋式\n    * 被尾单飞边双层口叠边口袋式+四角系带\n    * 三飞边口袋式开口加系带\n    * 无飞边口袋无系带迎宾式\n    * 三飞边口袋无系带式\n    * 无飞边侧边开口拉链式\n    * 无飞边口袋有系带式+牙条绳\n    * 四飞边距边开口信封式+牙条\n    * 四飞边距边开口信封式\n    * 三飞边口袋无系带迎宾式\n    * 单飞边平口信封式\n    * 被尾单飞边双层口叠边口袋+开口系带\n    * 三飞边反面距被尾20CM加拉链+勾角牙条\n    * 三飞边口袋有系带式\n    * 被尾单飞边双层口叠边口袋无系带信封式\n    * 被尾单飞边双层口叠边口袋无系带式迎宾式\n    * 无飞边平口信封式\n    * 三飞边双层口叠边口袋无系带式+双针边工艺\n    * 三飞边双层口叠边口袋无系带迎宾式\n    * 无飞边压舌迎宾式\n    * 四飞边双层口叠边口袋无系带迎宾式\n    * 被尾单飞边双层口叠边口袋无系带式+牙条\n    * 被尾单飞边距边开口无系带信封式\n    * 被尾单飞边平口信封式\n    * 无飞边口袋加魔术贴迎宾式\n    * 三飞边双层口叠边口袋有系带迎宾式\n    * 三飞边反面距被尾25CM加拉链\n    * 两侧飞边平口信封式\n    * 无飞边口袋式开口加系带\n    * 四周卷边2CM\n    * 三飞边距边开口无系带式\n    * 被尾单飞边双叠边口袋无系带式\n    * 被尾单飞边双层口叠边口袋有系带式\n    * 三飞边双层口叠边口袋无系带式+牙条\n    * 三飞边信封式经典款迎宾式\n    * 方块形0.6CM，2CM\n    * 飞边平口信封迎宾式\n    * 三飞边口袋式\n    * 三飞边双层口叠边口袋加系带式+拉链\n    * 三飞边双层口叠边口袋无系带式迎宾式\n    * 三飞边双层口叠边口袋无系带+双针边工艺\n    * 无飞边压舌式\n    * 四飞边距边开口无系带信封迎宾式\n    * 三飞边双层口叠边口袋有系带式\n    * 四飞边距边开口信封式+勾角牙条\n    * 三飞边双层口叠边口袋无系带迎宾式+牙条\n    * 方块形1CM,1.4CM\n    * 方块形1CM,2CM\n    * 四飞边平口信封迎宾式\n    * 四飞边口袋无系带迎宾式\n\n### 以下是款式使用频次数据\n```json\n[\n  {\n    \"款式名称\": \"无飞边口袋无系带迎宾式\",\n    \"次数\": 1362\n  },\n  {\n    \"款式名称\": \"被尾单飞边双层口叠边口袋无系带迎宾式\",\n    \"次数\": 794\n  },\n  {\n    \"款式名称\": \"无飞边口袋无系带式\",\n    \"次数\": 707\n  },\n  {\n    \"款式名称\": \"无飞边平口信封式\",\n    \"次数\": 641\n  },\n  {\n    \"款式名称\": \"无飞边平口信封迎宾式\",\n    \"次数\": 623\n  },\n  {\n    \"款式名称\": \"被尾单飞边双层口叠边口袋无系带式\",\n    \"次数\": 461\n  },\n  {\n    \"款式名称\": \"三飞边双层口叠边口袋无系带式\",\n    \"次数\": 105\n  },\n  {\n    \"款式名称\": \"三飞边双层口叠边口袋无系带迎宾式\",\n    \"次数\": 89\n  },\n  {\n    \"款式名称\": \"无飞边口袋有系带式\",\n    \"次数\": 73\n  },\n  {\n    \"款式名称\": \"三飞边口袋无系带式\",\n    \"次数\": 42\n  },\n  {\n    \"款式名称\": \"三飞边平口信封式\",\n    \"次数\": 29\n  },\n  {\n    \"款式名称\": \"三飞边平口信封迎宾式\",\n    \"次数\": 29\n  },\n  {\n    \"款式名称\": \"三飞边口袋无系带迎宾式\",\n    \"次数\": 26\n  },\n  {\n    \"款式名称\": \"无飞边压舌迎宾式\",\n    \"次数\": 18\n  },\n  {\n    \"款式名称\": \"被尾单飞边距边开口无系带信封式\",\n    \"次数\": 17\n  },\n  {\n    \"款式名称\": \"两侧飞边平口信封式\",\n    \"次数\": 17\n  },\n  {\n    \"款式名称\": \"两飞边口袋无系带迎宾式\",\n    \"次数\": 15\n  },\n  {\n    \"款式名称\": \"四飞边距边开口信封式+勾角牙条\",\n    \"次数\": 15\n  },\n  {\n    \"款式名称\": \"四飞边距边开口无系带式\",\n    \"次数\": 15\n  },\n  {\n    \"款式名称\": \"三飞边距边开口无系带迎宾式\",\n    \"次数\": 14\n  },\n  {\n    \"款式名称\": \"单飞边平口信封式\",\n    \"次数\": 10\n  },\n  {\n    \"款式名称\": \"被尾单飞边平口信封式\",\n    \"次数\": 10\n  },\n  {\n    \"款式名称\": \"四飞边距边开口无系带信封迎宾式\",\n    \"次数\": 9\n  },\n  {\n    \"款式名称\": \"被尾单飞边双层口叠边口袋无系带信封式\",\n    \"次数\": 8\n  },\n  {\n    \"款式名称\": \"三飞边距边开口信封无系带式迎宾式\",\n    \"次数\": 8\n  },\n  {\n    \"款式名称\": \"被尾单飞边口袋无系带式\",\n    \"次数\": 8\n  },\n  {\n    \"款式名称\": \"无飞边口袋拉链式\",\n    \"次数\": 7\n  },\n  {\n    \"款式名称\": \"无飞边口袋反面距被尾20CM加粗齿拉链式\",\n    \"次数\": 7\n  },\n  {\n    \"款式名称\": \"被尾单飞边双层口叠边口袋有系带式\",\n    \"次数\": 5\n  },\n  {\n    \"款式名称\": \"三飞边反面距被尾20CM加拉链\",\n    \"次数\": 5\n  },\n  {\n    \"款式名称\": \"四飞边信封式经典款迎宾式\",\n    \"次数\": 5\n  },\n  {\n    \"款式名称\": \"无飞边口袋有系带迎宾式\",\n    \"次数\": 5\n  },\n  {\n    \"款式名称\": \"被尾单飞边平口信封迎宾式\",\n    \"次数\": 4\n  },\n  {\n    \"款式名称\": \"四飞边平口信封迎宾式\",\n    \"次数\": 4\n  },\n  {\n    \"款式名称\": \"被头单飞边平口信封迎宾式\",\n    \"次数\": 3\n  },\n  {\n    \"款式名称\": \"被尾单飞边距边开口无系带信封迎宾式\",\n    \"次数\": 3\n  },\n  {\n    \"款式名称\": \"三飞边信封式旧款迎宾式\",\n    \"次数\": 3\n  },\n  {\n    \"款式名称\": \"四飞边平口信封式\",\n    \"次数\": 3\n  },\n  {\n    \"款式名称\": \"无飞边平口信封有系带式\",\n    \"次数\": 3\n  },\n  {\n    \"款式名称\": \"三飞边距边开口无系带式\",\n    \"次数\": 3\n  },\n  {\n    \"款式名称\": \"三飞边信封式经典款\",\n    \"次数\": 3\n  },\n  {\n    \"款式名称\": \"无飞边平口信封迎宾式+牙条\",\n    \"次数\": 2\n  },\n  {\n    \"款式名称\": \"无飞边口袋反面距被尾20CM加拉链式\",\n    \"次数\": 2\n  },\n  {\n    \"款式名称\": \"无飞边平口信封迎宾式+牙条绳\",\n    \"次数\": 2\n  },\n  {\n    \"款式名称\": \"无飞边平口信封式+牙条绳\",\n    \"次数\": 2\n  },\n  {\n    \"款式名称\": \"被尾单飞边双层口叠边口袋有系带迎宾式\",\n    \"次数\": 2\n  },\n  {\n    \"款式名称\": \"三飞边双层口叠边口袋无系带式迎宾式\",\n    \"次数\": 1\n  },\n  {\n    \"款式名称\": \"单飞边距边开口信封迎宾式\",\n    \"次数\": 1\n  },\n  {\n    \"款式名称\": \"无飞边口袋魔术贴式\",\n    \"次数\": 1\n  },\n  {\n    \"款式名称\": \"无飞边口袋式开口加系带\",\n    \"次数\": 1\n  },\n  {\n    \"款式名称\": \"被尾单飞边距边开口无系带式\",\n    \"次数\": 1\n  },\n  {\n    \"款式名称\": \"三飞边信封式经典款迎宾式\",\n    \"次数\": 1\n  },\n  {\n    \"款式名称\": \"无飞边口袋加魔术贴迎宾式\",\n    \"次数\": 1\n  },\n  {\n    \"款式名称\": \"四飞边双层口叠边口袋无系带迎宾式\",\n    \"次数\": 1\n  },\n  {\n    \"款式名称\": \"四飞边口袋无系带迎宾式\",\n    \"次数\": 1\n  }\n]\n```",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "Content to Retrieve",
+          "value": "{{$apObmI99iXZYxw0X.loopStartInput$}}\n",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "款式名称",
+              "key": "styleName",
+              "enum": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "Returns true when all fields are fully extracted (success includes model extraction or using default values)",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "A JSON string, e.g., {\"name\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "nJNIFbk2zWlrIv0N",
+          "key": "styleName",
+          "label": "提取结果-styleName",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "vAz3L77iZotCRsbW",
+      "parentNodeId": "vszbmLTrxDkI8KDW",
+      "name": "其他特征提取",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 6068.255524331921,
+        "y": 517.325007637442
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "Qwen2.5-72B-Instruct-GCSC",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "你是一名专业的文本分析助手，负责从用户提供的被套描述文本中，准确识别并提取对应的被套尺寸类型(SizeType)，规格(Spec)，是否有绣花(HasEmbroider)，请一步步推理，并进行二次自检，只输出最终结果。\n**尺寸类型提取规则**：\n1. 尺寸类型枚举值：洗涤尺寸，交货尺寸\n2. 描述中有after wash、afterwash等，则为洗涤尺寸\n3. 描述中有before wash、Delivery size等，则为交货尺寸\n4. 默认为洗涤尺寸\n\n**规格提取规则**\n   1.  单位必须转成CM，格式为长*宽CM 例如：245*220CM，248*238+36CM\n   2. Size顺序必须要调转，用户提供的文本中size是 宽*长的格式，你必须要转成长*宽: Example：1. \"2800*2600 mm\" 转化为\": \"260*280CM\" 2.  \"300x255\" 转化为 \"255*300CM\"\n   3.  款式包含信封式(Envelope or Envelope style)的，规格需要有 + CM。并且描述中必须完全匹配包含“with Xcm  inner flap” or \"one side on opening Xcm Flap\"，or “Flap: Xcm”，则必须转化为：长*宽+XCM。\n   4.  如果下单做交货尺寸，需要乘以缩水率5%-8%\n   5. 同一酒店不同床体（King/Queen/Twin/Double）的被套床单的长度常规是一样\n**绣花判断规则**\n  1. 包含单词embroider则有绣花，否则是无绣花\n  2. 字段枚举值：是，否",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "Content to Retrieve",
+          "value": "{{$apObmI99iXZYxw0X.loopStartInput$}}\n",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "尺寸类型",
+              "key": "SizeType",
+              "enum": "洗涤尺寸\n交货尺寸"
+            },
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "规格",
+              "key": "Spec",
+              "enum": ""
+            },
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "是否有绣花",
+              "key": "HasEmbroider",
+              "enum": "是\n否"
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "Returns true when all fields are fully extracted (success includes model extraction or using default values)",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "A JSON string, e.g., {\"name\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "xIOqbYthhx8k1ND9",
+          "key": "SizeType",
+          "label": "提取结果-SizeType",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "jz28u1mhHKjlRBZf",
+          "key": "Spec",
+          "label": "提取结果-Spec",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "dDs67zl2rkmxrZ1b",
+          "key": "HasEmbroider",
+          "label": "提取结果-HasEmbroider",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "qAFxIzc5foOfgZL6",
+      "parentNodeId": "vszbmLTrxDkI8KDW",
+      "name": "合并特征",
+      "intro": "执行一段简单的脚本代码，通常用于进行复杂的数据处理。",
+      "avatar": "core/workflow/template/codeRun",
+      "flowNodeType": "code",
+      "showStatus": true,
+      "position": {
+        "x": 6854.255524331921,
+        "y": -797.174992362558
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "workflow:these_variables_will_be_input_parameters_for_code_execution",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "codeType",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "js",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "code",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "function main({ fabricName, color, spec, sizeType,originData }) {\n  function generate10DigitRandomNumber() {\n    // 1. 定义范围的最小值（10^9）\n    const min = 1000000000;\n    // 2. 定义范围的最大值（10^10 - 1）\n    const max = 9999999999;\n\n    // 3. 使用 Math.random() 结合范围计算随机整数\n    // Math.random() 生成 [0, 1) 之间的浮点数\n    // 核心公式：Math.floor(Math.random() * (max - min + 1)) + min;\n    return Math.floor(Math.random() * (max - min + 1)) + min;\n  }\n  const randomNumber = generate10DigitRandomNumber();\n  return {\n    result: {\n      fabricName,\n      color,\n      spec,\n      labelMethod: '客标',\n      sizeType\n    },\n    randomNumber,\n    qty: originData['Qty'],\n    lineNumber: originData['No']\n\n  }\n}",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "fabricName",
+          "label": "fabricName",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "zmNpPzUiatja6epx",
+            "qLUQfhG0ILRX"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "color",
+          "label": "color",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "s4NJv2kadyT0UNla",
+            "cV5YXP2SP2oMhtiQ"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "styleName",
+          "label": "styleName",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "sGJBZaL6bPXnAXQu",
+            "nJNIFbk2zWlrIv0N"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "spec",
+          "label": "spec",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "vAz3L77iZotCRsbW",
+            "jz28u1mhHKjlRBZf"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "string",
+          "canEdit": true,
+          "key": "sizeType",
+          "label": "sizeType",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "vAz3L77iZotCRsbW",
+            "xIOqbYthhx8k1ND9"
+          ]
+        },
+        {
+          "renderTypeList": [
+            "reference"
+          ],
+          "valueType": "object",
+          "canEdit": true,
+          "key": "originData",
+          "label": "originData",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "required": true,
+          "value": [
+            "apObmI99iXZYxw0X",
+            "loopStartInput"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_rawResponse",
+          "key": "system_rawResponse",
+          "label": "workflow:full_response_data",
+          "valueType": "object",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "object",
+          "type": "error",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "将代码中 return 的对象作为输出，传递给后续的节点。变量名需要对应 return 的 key",
+          "valueDesc": ""
+        },
+        {
+          "id": "qLUQfhG0ILRX",
+          "type": "dynamic",
+          "key": "result",
+          "valueType": "object",
+          "label": "result",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "eZEJVH2lSw4DJwq4",
+          "valueType": "string",
+          "type": "dynamic",
+          "key": "randomNumber",
+          "label": "randomNumber"
+        },
+        {
+          "id": "nWbyLBXOZ09puXI5",
+          "valueType": "string",
+          "type": "dynamic",
+          "key": "qty",
+          "label": "qty"
+        },
+        {
+          "id": "uJwjdjhf9Xbe3gCO",
+          "valueType": "string",
+          "type": "dynamic",
+          "key": "lineNumber",
+          "label": "lineNumber"
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "q9pg6b9oLNKOUFVv",
+      "parentNodeId": "vszbmLTrxDkI8KDW",
+      "name": "查询面料基本信息",
+      "intro": "可以发出一个 HTTP 请求，实现更为复杂的操作（联网搜索、数据库查询等）",
+      "avatar": "core/workflow/template/httpRequest",
+      "flowNodeType": "httpRequest468",
+      "showStatus": true,
+      "position": {
+        "x": 7374.255524331921,
+        "y": -544.674992362558
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "common:core.module.input.description.HTTP Dynamic Input",
+          "customInputConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": true
+          },
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpMethod",
+          "renderTypeList": [
+            "custom"
+          ],
+          "valueType": "string",
+          "label": "",
+          "value": "POST",
+          "required": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpTimeout",
+          "renderTypeList": [
+            "custom"
+          ],
+          "valueType": "number",
+          "label": "",
+          "value": 30,
+          "min": 5,
+          "max": 600,
+          "required": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpReqUrl",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "string",
+          "label": "",
+          "description": "common:core.module.input.description.Http Request Url",
+          "placeholder": "https://api.ai.com/getInventory",
+          "required": false,
+          "value": "http://172.81.125.75:8001/query_materials",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_header_secret",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "object",
+          "label": "",
+          "required": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpHeader",
+          "renderTypeList": [
+            "custom"
+          ],
+          "valueType": "any",
+          "value": [],
+          "label": "",
+          "description": "common:core.module.input.description.Http Request Header",
+          "placeholder": "common:core.module.input.description.Http Request Header",
+          "required": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpParams",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "value": [],
+          "label": "",
+          "required": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpJsonBody",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "value": "{\n  \"规格\": {\n    \"value\": \"{{$vAz3L77iZotCRsbW.jz28u1mhHKjlRBZf$}}\",\n    \"match_type\": \"exact\"\n  },\n  \"颜色\": {\n    \"value\": \"{{$s4NJv2kadyT0UNla.cV5YXP2SP2oMhtiQ$}}\",\n    \"match_type\": \"exact\"\n  },\n  \"面料\": {\n    \"value\": \"{{$zmNpPzUiatja6epx.qLUQfhG0ILRX$}}\",\n    \"match_type\": \"exact\"\n  },\n  \"款式\": {\n    \"value\": \"{{$sGJBZaL6bPXnAXQu.nJNIFbk2zWlrIv0N$}}\",\n    \"match_type\": \"exact\"\n  },\n  \"加标方式\": {\n    \"value\": \"客标\",\n    \"match_type\": \"exact\"\n  },\n  \"limit\": 0\n}",
+          "label": "",
+          "required": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpFormBody",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "value": [],
+          "label": "",
+          "required": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "system_httpContentType",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "string",
+          "value": "json",
+          "label": "",
+          "required": false,
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "httpRawResponse",
+          "key": "httpRawResponse",
+          "required": true,
+          "label": "workflow:raw_response",
+          "description": "Raw HTTP response. Only accepts string or JSON type response data.",
+          "valueType": "any",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "error",
+          "key": "error",
+          "label": "workflow:error_text",
+          "valueType": "object",
+          "type": "error",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "输出字段提取",
+          "customFieldConfig": {
+            "selectValueTypeList": [
+              "string",
+              "number",
+              "boolean",
+              "object",
+              "arrayString",
+              "arrayNumber",
+              "arrayBoolean",
+              "arrayObject",
+              "arrayAny",
+              "any",
+              "chatHistory",
+              "datasetQuote",
+              "dynamic",
+              "selectDataset",
+              "selectApp"
+            ],
+            "showDescription": false,
+            "showDefaultValue": false
+          },
+          "description": "可以通过 JSONPath 语法来提取响应值中的指定字段",
+          "valueDesc": ""
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "jVYM21T11LbYoVAC",
+      "name": "客户主体信息",
+      "intro": "可从文本中提取指定的数据，例如：sql语句、搜索关键词、代码等",
+      "avatar": "core/workflow/template/extractJson",
+      "flowNodeType": "contentExtract",
+      "showStatus": true,
+      "position": {
+        "x": 3368.5021723248187,
+        "y": -83.06169970720521
+      },
+      "version": "4.9.2",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "selectLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "required": true,
+          "valueType": "string",
+          "llmModelType": "extractFields",
+          "value": "Qwen-30B-A3B",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "description",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "string",
+          "label": "workflow:extraction_requirements_description",
+          "description": "workflow:extraction_requirements_description_detail",
+          "placeholder": "workflow:extraction_requirements_placeholder",
+          "value": "请用户的问题中**仅提取客户名称主体(main_name)**，规则如下：\n1. 去除公司类型与后缀（如：Co., Ltd、Ltd、Limited、Inc、LLC、Company 等）\n2. 去除与公司性质无关的通用词（如：Handicraft、Industry、Trading、Manufacturing 等）\n3. 只保留最核心、可用于称呼客户的名称\n4. 只输出结果，不要遗漏，不要杜撰，不要附加任何解释\n\n\n",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "content",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "label": "workflow:text_to_extract",
+          "required": true,
+          "valueType": "string",
+          "toolDescription": "Content to Retrieve",
+          "value": [
+            "ul9uNKzzg8v46whx",
+            "i6NmH5Gh1kIiJuCr"
+          ],
+          "debugLabel": ""
+        },
+        {
+          "key": "extractKeys",
+          "renderTypeList": [
+            "custom"
+          ],
+          "label": "",
+          "valueType": "any",
+          "description": "workflow:target_fields_description",
+          "value": [
+            {
+              "valueType": "string",
+              "required": false,
+              "defaultValue": "",
+              "desc": "主体名称",
+              "key": "main_name",
+              "enum": ""
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "success",
+          "key": "success",
+          "label": "workflow:full_field_extraction",
+          "required": true,
+          "description": "Returns true when all fields are fully extracted (success includes model extraction or using default values)",
+          "valueType": "boolean",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "fields",
+          "key": "fields",
+          "label": "workflow:complete_extraction_result",
+          "required": true,
+          "description": "A JSON string, e.g., {\"name\":\"YY\",\"Time\":\"2023/7/2 18:00\"}",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "dAFb8kQormmI9wj9",
+          "key": "main_name",
+          "label": "提取结果-main_name",
+          "valueType": "string",
+          "type": "static"
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "cXB8U3m8ay9Hkmm4",
+      "parentNodeId": "vszbmLTrxDkI8KDW",
+      "name": "物料匹配",
+      "intro": "AI 大模型对话",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 8112.255524331921,
+        "y": -844.674992362558
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "value": "Qwen2.5-72B-Instruct-GCSC",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "{\n  \"content\": \"{{q}}\n{{a}}\"\n}\n",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "##  以下是物料基本信息库\n\n\n<Cites>\n{{quote}}\n</Cites>",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "max": 3000,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "value": " 你是属于Canasin公司的一个物料信息匹配专家。你的任务是根据用户提供的JSON格式的物料特征数据数组，从物料基本信息库中找出精确匹配的物料记录。请一步步推理，并进行二次自检，推理过程不要太长，我需要能即快速又正确，最终只需要输出最终结果。\n### 数据要求与匹配规则：\n1.  **输入数据：** 用户将提供一个包含多条物料特征数据的JSON数组。请将数组中的**每一条**JSON对象视为一个独立的匹配请求。\n2. **客户信息提取：** 从销售订单从提取客户所有信息，其中Canasin（不区分大小写）是我方的公司名称不是客户名字或客户信息。\n（1）优先匹配包含`Buyer:`/`Customer:`/`Consignee:`/`Bill To:`的字段 。\n（2）**特别提示**`To:`开头的字段（如`To: MNS Trading`）除非无其他选项 ，则可以使用\n3. **异常熔断机制**：  \n   - 若客户主体为空或含`Canasin`，立即终止匹配，标记`需人工审核`  \n   - 物料名称匹配时**跳过公司后缀**（CO./Ltd/Inc等）和**通用词**（*Trading/*craft等）\n\n4.  **匹配目标：** 从物料信息库中匹配属于客户信息中的物料， 物料名称中必须包含客户信息，客户信息可能存在多个信息，你需要逐一进行匹配，客户信息（不区分大小写），如果完全不匹配在就认为不存在可用的物料，则新增一条物料名称。\n5.  **匹配字段：** 请明确列出用于匹配的关键特征字段（例如：`物料名称`、`规格`、`颜色`、`面料`、`款式`、`加标方式`、`尺寸类型`）。\n6. 如果规格没匹配，并且存在1个或以上无法精准匹配，，那么就认为当前匹配度较低，则新增一条物料编码，同时新增物料名称。\n\n###  新增数据\n- 新增物料编码： 固定值`F{{$qAFxIzc5foOfgZL6.eZEJVH2lSw4DJwq4$}}`。\n- 新增物料名称： 物料名称为：“客户信息”+“被套”。\n\n### 以下是订单的信息：\n{{$g9u3tK1TOCjGcKky.rME13zsceKsGKfup$}}\n\n### 以下是物料信息库：\n{{$q9pg6b9oLNKOUFVv.httpRawResponse$}}\n\n### 输出要求：\n* **格式：** 最终结果必须以一个**清晰、规范的表格**形式展示。\n* **表格内容：**  将匹配到的物料基本信息原样输出。\n* 输出列表的字段（`物料编码`、`物料名称`、`规格`、`颜色`、`面料`、`款式`、`加标方式`、`尺寸类型`、`行号`、`数量`、`是否绣花`）",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "Dataset Reference",
+          "valueType": "datasetQuote",
+          "value": [
+            "h6IzEkD9mMojUE3Z",
+            "quoteQA"
+          ],
+          "description": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "File Link",
+          "description": "app:workflow.user_file_input_desc",
+          "valueType": "arrayString",
+          "value": [],
+          "toolDescription": ""
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "User Question",
+          "required": true,
+          "value": "物料特征值：\n面料：{{$zmNpPzUiatja6epx.qLUQfhG0ILRX$}}\n颜色：{{$s4NJv2kadyT0UNla.cV5YXP2SP2oMhtiQ$}}\n款式：{{$sGJBZaL6bPXnAXQu.nJNIFbk2zWlrIv0N$}}\n规格：{{$vAz3L77iZotCRsbW.jz28u1mhHKjlRBZf$}}\n尺寸类型：{{$vAz3L77iZotCRsbW.xIOqbYthhx8k1ND9$}}\n加标方式：客标\n---\n物料其它属性非特征值：\n行号：{{$qAFxIzc5foOfgZL6.uJwjdjhf9Xbe3gCO$}}\n数量：{{$qAFxIzc5foOfgZL6.nWbyLBXOZ09puXI5$}}\n是否绣花：{{$vAz3L77iZotCRsbW.dDs67zl2rkmxrZ1b$}}\n",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "description": "Splice the current reply content with the history records and return it as the new context",
+          "valueType": "chatHistory",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]",
+          "type": "static"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "description": "Will be triggered after the stream reply is completed",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "lYHma1DhdRSZY0BA",
+      "name": "合同信息输出",
+      "intro": "AI 大模型对话",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 10292.00217232482,
+        "y": -677.0616997072052
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "value": "Qwen3-Next-80B-A3B-Instruct",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "max": 3000,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "value": "准确提取客户名称、联系人、地址、币种、业务员\n请一步步推理，只输出最终结果。\n\n以table形式展示",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "Dataset Reference",
+          "valueType": "datasetQuote",
+          "description": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "File Link",
+          "description": "app:workflow.user_file_input_desc",
+          "valueType": "arrayString",
+          "value": [
+            [
+              "448745",
+              "userFiles"
+            ]
+          ],
+          "toolDescription": ""
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "User Question",
+          "required": true,
+          "value": "从合同文件中提取客户名称、联系人、地址、币种、业务员",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "description": "Splice the current reply content with the history records and return it as the new context",
+          "valueType": "chatHistory",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]",
+          "type": "static"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "description": "Will be triggered after the stream reply is completed",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": false,
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "rD88G3kjbHONQb8d",
+      "name": "指定回复#2",
+      "intro": "该模块可以直接回复一段指定的内容。常用于引导、提示。非字符串内容传入时，会转成字符串进行输出。",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 10936.00217232482,
+        "y": -293.0616997072052
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "\n------\n",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "ddIMipCaGhTb5kr4",
+      "name": "物料信息汇总输出",
+      "intro": "AI 大模型对话",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 11722.00217232482,
+        "y": -669.5616997072052
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "common:core.module.input.label.aiModel",
+          "valueType": "string",
+          "value": "Qwen3-Next-80B-A3B-Instruct",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "max": 3000,
+          "valueType": "string",
+          "label": "common:core.ai.Prompt",
+          "description": "common:core.app.tip.systemPromptTip",
+          "placeholder": "common:core.app.tip.chatNodeSystemPromptTip",
+          "value": "将用户发来的一组json数据中，提取物料基本信息，并且汇总展示。不要有任何的遗漏和修改，保持数据完整性和一致性，不要做过多的推理和语义转化。\n输出格式以Table形式",
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 0,
+          "debugLabel": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "Dataset Reference",
+          "valueType": "datasetQuote",
+          "description": "",
+          "toolDescription": ""
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "File Link",
+          "description": "app:workflow.user_file_input_desc",
+          "valueType": "arrayString",
+          "value": [],
+          "toolDescription": ""
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "User Question",
+          "required": true,
+          "value": "{{$vszbmLTrxDkI8KDW.loopArray$}}\n",
+          "selectedTypeIndex": 1,
+          "debugLabel": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "description": "Splice the current reply content with the history records and return it as the new context",
+          "valueType": "chatHistory",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]",
+          "type": "static"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "common:core.module.output.label.Ai response content",
+          "description": "Will be triggered after the stream reply is completed",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "workflow:reasoning_text",
+          "valueType": "string",
+          "type": "static",
+          "invalid": false,
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": false
+    },
+    {
+      "nodeId": "xeWMkGYQ32UWZFJn",
+      "parentNodeId": "vszbmLTrxDkI8KDW",
+      "name": "指定回复#3",
+      "intro": "该模块可以直接回复一段指定的内容。常用于引导、提示。非字符串内容传入时，会转成字符串进行输出。",
+      "avatar": "core/workflow/template/reply",
+      "flowNodeType": "answerNode",
+      "position": {
+        "x": 8898.255524331922,
+        "y": -288.174992362558
+      },
+      "inputs": [
+        {
+          "key": "text",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "valueType": "any",
+          "required": true,
+          "label": "common:core.module.input.label.Response content",
+          "description": "common:core.module.input.description.Response content",
+          "placeholder": "common:core.module.input.description.Response content",
+          "value": "\n----------\n",
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "nodeId": "vENG9G2YPzr674wJ",
+      "name": "判断器",
+      "intro": "根据一定的条件，执行不同的分支。",
+      "avatar": "core/workflow/template/ifelse",
+      "flowNodeType": "ifElseNode",
+      "showStatus": true,
+      "position": {
+        "x": -423.99782767518127,
+        "y": -48.06169970720521
+      },
+      "inputs": [
+        {
+          "key": "ifElseList",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "label": "",
+          "value": [
+            {
+              "condition": "AND",
+              "list": [
+                {
+                  "variable": [
+                    "448745",
+                    "userFiles"
+                  ],
+                  "condition": "isNotEmpty",
+                  "valueType": "input"
+                }
+              ]
+            }
+          ],
+          "debugLabel": "",
+          "toolDescription": ""
+        }
+      ],
+      "outputs": [
+        {
+          "id": "ifElseResult",
+          "key": "ifElseResult",
+          "label": "workflow:judgment_result",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": "",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "sJJZW7uxE3cZoxoM",
+      "name": "UpdateAndExport",
+      "intro": "",
+      "avatar": "core/app/type/workflowFill",
+      "flowNodeType": "appModule",
+      "showStatus": true,
+      "position": {
+        "x": 413.00217232481873,
+        "y": 106.93830029279479
+      },
+      "version": "",
+      "inputs": [
+        {
+          "key": "system_forbid_stream",
+          "renderTypeList": [
+            "switch"
+          ],
+          "valueType": "boolean",
+          "label": "workflow:template.forbid_stream",
+          "description": "workflow:template.forbid_stream_desc",
+          "value": false
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "common:core.module.input.label.chat history",
+          "description": "workflow:max_dialog_rounds",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 6
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "app:workflow.user_file_input",
+          "debugLabel": "app:workflow.user_file_input",
+          "description": "app:workflow.user_file_input_desc",
+          "valueType": "arrayString",
+          "value": []
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "toolDescription": "workflow:user_question_tool_desc",
+          "required": true,
+          "value": [
+            "448745",
+            "userChatInput"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "common:core.module.output.label.New context",
+          "description": "common:core.module.output.description.New context",
+          "valueType": "chatHistory",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]",
+          "type": "static"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": false,
+          "label": "common:core.module.output.label.Ai response content",
+          "description": "common:core.module.output.description.Ai response content",
+          "valueType": "string",
+          "type": "static"
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "workflow:error_text"
+        }
+      ],
+      "pluginId": "6958ef4c23125630efa456db",
+      "catchError": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "g9u3tK1TOCjGcKky",
+      "target": "ul9uNKzzg8v46whx",
+      "sourceHandle": "g9u3tK1TOCjGcKky-source-right",
+      "targetHandle": "ul9uNKzzg8v46whx-target-left"
+    },
+    {
+      "source": "g9u3tK1TOCjGcKky",
+      "target": "thaECfedolza2gXo",
+      "sourceHandle": "g9u3tK1TOCjGcKky-source-right",
+      "targetHandle": "thaECfedolza2gXo-target-left"
+    },
+    {
+      "source": "hhO7ASfp8h21URWY",
+      "target": "xmO8CzYXNjbnGeaj",
+      "sourceHandle": "hhO7ASfp8h21URWY-source-right",
+      "targetHandle": "xmO8CzYXNjbnGeaj-target-left"
+    },
+    {
+      "source": "xmO8CzYXNjbnGeaj",
+      "target": "g9u3tK1TOCjGcKky",
+      "sourceHandle": "xmO8CzYXNjbnGeaj-source-right",
+      "targetHandle": "g9u3tK1TOCjGcKky-target-left"
+    },
+    {
+      "source": "thaECfedolza2gXo",
+      "target": "vszbmLTrxDkI8KDW",
+      "sourceHandle": "thaECfedolza2gXo-source-right",
+      "targetHandle": "vszbmLTrxDkI8KDW-target-left"
+    },
+    {
+      "source": "apObmI99iXZYxw0X",
+      "target": "s4NJv2kadyT0UNla",
+      "sourceHandle": "apObmI99iXZYxw0X-source-right",
+      "targetHandle": "s4NJv2kadyT0UNla-target-left"
+    },
+    {
+      "source": "s4NJv2kadyT0UNla",
+      "target": "zP4xeUEGw58GknEu",
+      "sourceHandle": "s4NJv2kadyT0UNla-source-right",
+      "targetHandle": "zP4xeUEGw58GknEu-target-left"
+    },
+    {
+      "source": "zP4xeUEGw58GknEu",
+      "target": "zmNpPzUiatja6epx",
+      "sourceHandle": "zP4xeUEGw58GknEu-source-right",
+      "targetHandle": "zmNpPzUiatja6epx-target-left"
+    },
+    {
+      "source": "apObmI99iXZYxw0X",
+      "target": "sGJBZaL6bPXnAXQu",
+      "sourceHandle": "apObmI99iXZYxw0X-source-right",
+      "targetHandle": "sGJBZaL6bPXnAXQu-target-left"
+    },
+    {
+      "source": "apObmI99iXZYxw0X",
+      "target": "vAz3L77iZotCRsbW",
+      "sourceHandle": "apObmI99iXZYxw0X-source-right",
+      "targetHandle": "vAz3L77iZotCRsbW-target-left"
+    },
+    {
+      "source": "zmNpPzUiatja6epx",
+      "target": "qAFxIzc5foOfgZL6",
+      "sourceHandle": "zmNpPzUiatja6epx-source-right",
+      "targetHandle": "qAFxIzc5foOfgZL6-target-left"
+    },
+    {
+      "source": "sGJBZaL6bPXnAXQu",
+      "target": "qAFxIzc5foOfgZL6",
+      "sourceHandle": "sGJBZaL6bPXnAXQu-source-right",
+      "targetHandle": "qAFxIzc5foOfgZL6-target-left"
+    },
+    {
+      "source": "vAz3L77iZotCRsbW",
+      "target": "qAFxIzc5foOfgZL6",
+      "sourceHandle": "vAz3L77iZotCRsbW-source-right",
+      "targetHandle": "qAFxIzc5foOfgZL6-target-left"
+    },
+    {
+      "source": "qAFxIzc5foOfgZL6",
+      "target": "q9pg6b9oLNKOUFVv",
+      "sourceHandle": "qAFxIzc5foOfgZL6-source-right",
+      "targetHandle": "q9pg6b9oLNKOUFVv-target-left"
+    },
+    {
+      "source": "ul9uNKzzg8v46whx",
+      "target": "jVYM21T11LbYoVAC",
+      "sourceHandle": "ul9uNKzzg8v46whx-source-right",
+      "targetHandle": "jVYM21T11LbYoVAC-target-left"
+    },
+    {
+      "source": "jVYM21T11LbYoVAC",
+      "target": "vszbmLTrxDkI8KDW",
+      "sourceHandle": "jVYM21T11LbYoVAC-source-right",
+      "targetHandle": "vszbmLTrxDkI8KDW-target-left"
+    },
+    {
+      "source": "q9pg6b9oLNKOUFVv",
+      "target": "cXB8U3m8ay9Hkmm4",
+      "sourceHandle": "q9pg6b9oLNKOUFVv-source-right",
+      "targetHandle": "cXB8U3m8ay9Hkmm4-target-left"
+    },
+    {
+      "source": "vszbmLTrxDkI8KDW",
+      "target": "lYHma1DhdRSZY0BA",
+      "sourceHandle": "vszbmLTrxDkI8KDW-source-right",
+      "targetHandle": "lYHma1DhdRSZY0BA-target-left"
+    },
+    {
+      "source": "lYHma1DhdRSZY0BA",
+      "target": "rD88G3kjbHONQb8d",
+      "sourceHandle": "lYHma1DhdRSZY0BA-source-right",
+      "targetHandle": "rD88G3kjbHONQb8d-target-left"
+    },
+    {
+      "source": "rD88G3kjbHONQb8d",
+      "target": "ddIMipCaGhTb5kr4",
+      "sourceHandle": "rD88G3kjbHONQb8d-source-right",
+      "targetHandle": "ddIMipCaGhTb5kr4-target-left"
+    },
+    {
+      "source": "cXB8U3m8ay9Hkmm4",
+      "target": "xeWMkGYQ32UWZFJn",
+      "sourceHandle": "cXB8U3m8ay9Hkmm4-source-right",
+      "targetHandle": "xeWMkGYQ32UWZFJn-target-left"
+    },
+    {
+      "source": "xeWMkGYQ32UWZFJn",
+      "target": "cpPWfxqrgzMcGu9h",
+      "sourceHandle": "xeWMkGYQ32UWZFJn-source-right",
+      "targetHandle": "cpPWfxqrgzMcGu9h-target-left"
+    },
+    {
+      "source": "448745",
+      "target": "vENG9G2YPzr674wJ",
+      "sourceHandle": "448745-source-right",
+      "targetHandle": "vENG9G2YPzr674wJ-target-left"
+    },
+    {
+      "source": "vENG9G2YPzr674wJ",
+      "target": "hhO7ASfp8h21URWY",
+      "sourceHandle": "vENG9G2YPzr674wJ-source-IF",
+      "targetHandle": "hhO7ASfp8h21URWY-target-left"
+    },
+    {
+      "source": "vENG9G2YPzr674wJ",
+      "target": "sJJZW7uxE3cZoxoM",
+      "sourceHandle": "vENG9G2YPzr674wJ-source-ELSE",
+      "targetHandle": "sJJZW7uxE3cZoxoM-target-left"
+    }
+  ],
+  "chatConfig": {
+    "variables": [],
+    "scheduledTriggerConfig": {
+      "cronString": "",
+      "timezone": "Asia/Shanghai",
+      "defaultPrompt": ""
+    },
+    "fileSelectConfig": {
+      "canSelectFile": true,
+      "canSelectImg": false,
+      "maxFiles": 10,
+      "customPdfParse": ""
+    },
+    "_id": "694f619323125630ef976b7b"
+  }
+}

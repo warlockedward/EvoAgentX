@@ -7,6 +7,7 @@ from evoagentx.models import OpenAILLMConfig, OpenAILLM
 from evoagentx.workflow import WorkFlowGraph, WorkFlow
 from evoagentx.agents import AgentManager
 from evoagentx.tools.mcp import MCPToolkit
+from evoagentx.utils.env import resolve_llm_model
 
 
 load_dotenv()
@@ -39,7 +40,7 @@ def main():
 
     # LLM config
     llm_config = OpenAILLMConfig(
-        model="gpt-4o",
+        model=resolve_llm_model(default="gpt-4o"),
         openai_key=os.getenv("OPENAI_API_KEY"),
         stream=True,
         output_response=True,

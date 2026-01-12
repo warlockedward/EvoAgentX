@@ -1,0 +1,614 @@
+{
+  "nodes": [
+    {
+      "nodeId": "node-6f4730f2",
+      "name": "流程开始",
+      "intro": "",
+      "avatar": "/imgs/workflow/userChatInput.svg",
+      "flowNodeType": "workflowStart",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "inputs": [
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "问题输入",
+          "required": true,
+          "toolDescription": "用户问题",
+          "type": "systemInput",
+          "showTargetInApp": false,
+          "showTargetInPlugin": false,
+          "connected": false,
+          "selectedTypeIndex": 0,
+          "value": [
+            "node-6f4730f2",
+            "userChatInput"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "userChatInput",
+          "type": "static",
+          "key": "userChatInput",
+          "valueType": "string",
+          "label": "core.module.input.label.user question"
+        }
+      ]
+    },
+    {
+      "nodeId": "node-0ae75652",
+      "name": "rag_search",
+      "intro": "Search knowledge base for alert history and runbooks.",
+      "avatar": "/imgs/workflow/db.png",
+      "flowNodeType": "datasetSearchNode",
+      "showStatus": true,
+      "inputs": [
+        {
+          "key": "datasets",
+          "renderTypeList": [
+            "selectDataset",
+            "reference"
+          ],
+          "label": "core.module.input.label.Select dataset",
+          "value": [
+            "dataset-placeholder-id"
+          ],
+          "valueType": "selectDataset",
+          "list": [],
+          "required": true
+        },
+        {
+          "key": "similarity",
+          "renderTypeList": [
+            "selectDatasetParamsModal"
+          ],
+          "label": "",
+          "value": 0.4,
+          "valueType": "number"
+        },
+        {
+          "key": "limit",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": 1500,
+          "valueType": "number"
+        },
+        {
+          "key": "searchMode",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "embedding"
+        },
+        {
+          "key": "usingReRank",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "datasetSearchUsingExtensionQuery",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "datasetSearchExtensionModel",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "Qwen3-Next-80B-A3B-Thinking"
+        },
+        {
+          "key": "datasetSearchExtensionBg",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": ""
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "用户问题",
+          "required": true,
+          "toolDescription": "需要检索的内容",
+          "value": [
+            "node-6f4730f2",
+            "userChatInput"
+          ],
+          "connected": true,
+          "selectedTypeIndex": 0
+        }
+      ],
+      "outputs": [
+        {
+          "id": "quoteQA",
+          "key": "quoteQA",
+          "label": "core.module.Dataset quote.label",
+          "description": "特殊数组格式，搜索结果为空时，返回空数组。",
+          "type": "static",
+          "valueType": "datasetQuote"
+        }
+      ],
+      "position": {
+        "x": 600,
+        "y": 0
+      }
+    },
+    {
+      "nodeId": "node-213a6b85",
+      "name": "zabbix_get_item_value",
+      "intro": "Fetch extra metrics from Zabbix via HTTP request.",
+      "avatar": "/imgs/workflow/http.png",
+      "flowNodeType": "httpRequest468",
+      "showStatus": true,
+      "position": {
+        "x": 600,
+        "y": 400
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "valueType": "dynamic",
+          "label": "",
+          "required": false,
+          "description": "core.module.input.description.HTTP Dynamic Input",
+          "editField": {
+            "key": true,
+            "valueType": true
+          }
+        },
+        {
+          "valueType": "string",
+          "renderTypeList": [
+            "reference"
+          ],
+          "key": "alert",
+          "label": "alert",
+          "toolDescription": "Zabbix 告警原文",
+          "required": true,
+          "canEdit": true,
+          "editField": {
+            "key": true,
+            "description": true
+          },
+          "value": ""
+        },
+        {
+          "key": "system_httpMethod",
+          "renderTypeList": [
+            "custom"
+          ],
+          "valueType": "string",
+          "label": "",
+          "value": "POST",
+          "required": true
+        },
+        {
+          "key": "system_httpReqUrl",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "string",
+          "label": "",
+          "description": "core.module.input.description.Http Request Url",
+          "placeholder": "https://api.ai.com/getInventory",
+          "required": false,
+          "value": "https://your-zabbix-proxy.example/api"
+        },
+        {
+          "key": "system_httpHeader",
+          "renderTypeList": [
+            "custom"
+          ],
+          "valueType": "any",
+          "value": [],
+          "label": "",
+          "description": "core.module.input.description.Http Request Header",
+          "placeholder": "core.module.input.description.Http Request Header",
+          "required": false
+        },
+        {
+          "key": "system_httpParams",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "value": [],
+          "label": "",
+          "required": false
+        },
+        {
+          "key": "system_httpJsonBody",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "valueType": "any",
+          "value": "{\n  \"alert\": \"{{alert}}\"\n}",
+          "label": "",
+          "required": false
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_addOutputParam",
+          "key": "system_addOutputParam",
+          "type": "dynamic",
+          "valueType": "dynamic",
+          "label": "",
+          "editField": {
+            "key": true,
+            "valueType": true
+          }
+        },
+        {
+          "id": "httpRawResponse",
+          "key": "httpRawResponse",
+          "label": "原始响应",
+          "description": "HTTP请求的原始响应。只能接受字符串或JSON类型响应数据。",
+          "valueType": "any",
+          "type": "static"
+        }
+      ]
+    },
+    {
+      "nodeId": "node-bb69f888",
+      "name": "compose_input",
+      "intro": "Compose final user input using alert + zabbix metrics.",
+      "avatar": "/imgs/workflow/textEditor.svg",
+      "flowNodeType": "pluginModule",
+      "showStatus": false,
+      "position": {
+        "x": 1200,
+        "y": 0
+      },
+      "inputs": [
+        {
+          "key": "system_addInputParam",
+          "valueType": "dynamic",
+          "label": "动态外部数据",
+          "renderTypeList": [
+            "addInputParam"
+          ],
+          "required": false,
+          "description": "",
+          "canEdit": false,
+          "value": "",
+          "editField": {
+            "key": true
+          },
+          "dynamicParamDefaultValue": {
+            "inputType": "reference",
+            "valueType": "string",
+            "required": true
+          }
+        },
+        {
+          "key": "q",
+          "valueType": "string",
+          "label": "q",
+          "renderTypeList": [
+            "reference"
+          ],
+          "required": true,
+          "description": "",
+          "canEdit": true,
+          "editField": {
+            "key": true
+          },
+          "value": [
+            "node-6f4730f2",
+            "userChatInput"
+          ]
+        },
+        {
+          "key": "response",
+          "valueType": "string",
+          "label": "response",
+          "renderTypeList": [
+            "reference"
+          ],
+          "required": true,
+          "description": "",
+          "canEdit": true,
+          "editField": {
+            "key": true
+          },
+          "value": [
+            "node-213a6b85",
+            "httpRawResponse"
+          ]
+        },
+        {
+          "key": "文本",
+          "valueType": "string",
+          "label": "文本",
+          "renderTypeList": [
+            "textarea"
+          ],
+          "required": true,
+          "description": "",
+          "canEdit": false,
+          "value": "请使用下面<data></data>中的数据作为本次对话的补充指标（Zabbix 返回）。\n\n<data>\n{{response}}\n</data>\n\n用户告警原文:\n{{q}}",
+          "editField": {
+            "key": true
+          },
+          "maxLength": "",
+          "dynamicParamDefaultValue": {
+            "inputType": "reference",
+            "valueType": "string",
+            "required": true
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "id": "text",
+          "type": "static",
+          "key": "text",
+          "valueType": "string",
+          "label": "text",
+          "description": ""
+        }
+      ],
+      "pluginId": "community-textEditor"
+    },
+    {
+      "nodeId": "node-2b2b8d5d",
+      "name": "final_solution",
+      "intro": "Generate final solution with concrete next actions.",
+      "avatar": "/imgs/workflow/AI.png",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "core.module.input.label.aiModel",
+          "valueType": "string",
+          "type": "selectLLMModel",
+          "required": true,
+          "showTargetInApp": false,
+          "showTargetInPlugin": false,
+          "value": "Qwen3-Next-80B-A3B-Thinking",
+          "connected": false,
+          "selectedTypeIndex": 0
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": 0,
+          "valueType": "number",
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "type": "hidden",
+          "showTargetInApp": false,
+          "showTargetInPlugin": false,
+          "connected": false,
+          "selectedTypeIndex": 0
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": 2000,
+          "valueType": "number",
+          "min": 100,
+          "max": 4000,
+          "step": 50,
+          "type": "hidden",
+          "showTargetInApp": false,
+          "showTargetInPlugin": false,
+          "connected": false,
+          "selectedTypeIndex": 0
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean",
+          "type": "hidden",
+          "showTargetInApp": false,
+          "showTargetInPlugin": false,
+          "connected": false,
+          "selectedTypeIndex": 0
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "type": "hidden",
+          "showTargetInApp": false,
+          "showTargetInPlugin": false,
+          "connected": false,
+          "selectedTypeIndex": 0
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "type": "hidden",
+          "showTargetInApp": false,
+          "showTargetInPlugin": false,
+          "connected": false,
+          "selectedTypeIndex": 0
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "max": 3000,
+          "valueType": "string",
+          "label": "core.ai.Prompt",
+          "description": "core.app.tip.chatNodeSystemPromptTip",
+          "placeholder": "core.app.tip.chatNodeSystemPromptTip",
+          "type": "textarea",
+          "showTargetInApp": true,
+          "showTargetInPlugin": true,
+          "value": "你是运维专家。结合用户告警、Zabbix 指标补充信息与知识库引用，输出可执行的最终处理方案：排障步骤、风险提示、回滚/验证方法。",
+          "connected": false,
+          "selectedTypeIndex": 0
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "core.module.input.label.chat history",
+          "required": true,
+          "min": 0,
+          "max": 30,
+          "value": 6,
+          "type": "numberInput",
+          "showTargetInApp": true,
+          "showTargetInPlugin": true,
+          "connected": false,
+          "selectedTypeIndex": 0
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "问题输入",
+          "required": true,
+          "toolDescription": "用户问题",
+          "type": "custom",
+          "showTargetInApp": true,
+          "showTargetInPlugin": true,
+          "connected": true,
+          "selectedTypeIndex": 0,
+          "value": [
+            "node-bb69f888",
+            "text"
+          ]
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "知识库引用",
+          "description": "core.module.Dataset quote.Input description",
+          "valueType": "datasetQuote",
+          "type": "target",
+          "showTargetInApp": true,
+          "showTargetInPlugin": true,
+          "connected": true,
+          "selectedTypeIndex": 0,
+          "value": [
+            "node-0ae75652",
+            "quoteQA"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "id": "answerText",
+          "type": "static",
+          "key": "answerText",
+          "valueType": "string",
+          "label": "core.module.output.label.Ai response content",
+          "description": "core.module.output.description.Ai response content"
+        },
+        {
+          "id": "history",
+          "type": "static",
+          "key": "history",
+          "valueType": "chatHistory",
+          "label": "core.module.output.label.New context",
+          "description": "core.module.output.description.New context"
+        }
+      ],
+      "position": {
+        "x": 1800,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "node-6f4730f2",
+      "target": "node-213a6b85",
+      "sourceHandle": "node-6f4730f2-source-right",
+      "targetHandle": "node-213a6b85-target-left"
+    },
+    {
+      "source": "node-6f4730f2",
+      "target": "node-0ae75652",
+      "sourceHandle": "node-6f4730f2-source-right",
+      "targetHandle": "node-0ae75652-target-left"
+    },
+    {
+      "source": "node-0ae75652",
+      "target": "node-2b2b8d5d",
+      "sourceHandle": "node-0ae75652-source-right",
+      "targetHandle": "node-2b2b8d5d-target-left"
+    },
+    {
+      "source": "node-213a6b85",
+      "target": "node-bb69f888",
+      "sourceHandle": "node-213a6b85-source-right",
+      "targetHandle": "node-bb69f888-target-left"
+    },
+    {
+      "source": "node-bb69f888",
+      "target": "node-2b2b8d5d",
+      "sourceHandle": "node-bb69f888-source-right",
+      "targetHandle": "node-2b2b8d5d-target-left"
+    }
+  ]
+}

@@ -102,6 +102,15 @@ You MUST provide the workflow plan with detailed sub-tasks in the following JSON
         }},
         ...
     ]
+    ,
+    "edges": [
+        {{
+            "source": "subtask_name",
+            "target": "another_subtask_name",
+            "priority": 0,
+            "condition": "optional_branch_key"
+        }}
+    ]
 }}
 ```
 
@@ -165,6 +174,9 @@ Each sub-task should follow the structure below:
     ]
 }}
 ```
+
+### Platform Specific Instructions:
+{platform_instructions}
 
 ### Special Instructions for Programming Tasks
 - **Environment Setup and Deployment**: For programming-related tasks, **do not** include sub-tasks related to setting up environments or deployment unless explicitly requested.

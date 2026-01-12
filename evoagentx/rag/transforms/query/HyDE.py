@@ -86,11 +86,12 @@ if __name__ == "__main__":
     dotenv.load_dotenv()
 
     from evoagentx.models import OpenAILLMConfig, OpenAILLM
+    from evoagentx.utils.env import resolve_llm_model
 
     os.environ["SSL_CERT_FILE"] = r"D:\miniconda3\envs\envoagentx\Library\ssl\cacert.pem"
 
     config = OpenAILLMConfig(
-        model="gpt-4o-mini",
+        model=resolve_llm_model(default="gpt-4o-mini"),
         temperature=0.7,
         max_tokens=1000,
         openai_key=os.environ["OPENAI_API_KEY"],

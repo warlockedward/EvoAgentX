@@ -1,0 +1,571 @@
+{
+  "nodes": [
+    {
+      "nodeId": "node-a55067b2",
+      "name": "流程开始",
+      "intro": "",
+      "avatar": "core/workflow/template/workflowStart",
+      "flowNodeType": "workflowStart",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "version": "481",
+      "inputs": [
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "workflow:user_question",
+          "required": true,
+          "toolDescription": "用户问题",
+          "debugLabel": "",
+          "value": [
+            "node-a55067b2",
+            "userChatInput"
+          ],
+          "connected": false,
+          "selectedTypeIndex": 0
+        }
+      ],
+      "outputs": [
+        {
+          "id": "userChatInput",
+          "key": "userChatInput",
+          "label": "common:core.module.input.label.user question",
+          "type": "static",
+          "valueType": "string",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "nodeId": "node-c0ced1b5",
+      "name": "rag_search",
+      "intro": "Search knowledge base for alert history and runbooks.",
+      "avatar": "/imgs/workflow/db.png",
+      "flowNodeType": "datasetSearchNode",
+      "showStatus": true,
+      "inputs": [
+        {
+          "key": "datasets",
+          "renderTypeList": [
+            "selectDataset",
+            "reference"
+          ],
+          "label": "core.module.input.label.Select dataset",
+          "value": [
+            "dataset-placeholder-id"
+          ],
+          "valueType": "selectDataset",
+          "list": [],
+          "required": true
+        },
+        {
+          "key": "similarity",
+          "renderTypeList": [
+            "selectDatasetParamsModal"
+          ],
+          "label": "",
+          "value": 0.4,
+          "valueType": "number"
+        },
+        {
+          "key": "limit",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": 1500,
+          "valueType": "number"
+        },
+        {
+          "key": "searchMode",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "embedding"
+        },
+        {
+          "key": "usingReRank",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "datasetSearchUsingExtensionQuery",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": false
+        },
+        {
+          "key": "datasetSearchExtensionModel",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "Qwen3-Next-80B-A3B-Thinking"
+        },
+        {
+          "key": "datasetSearchExtensionBg",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": ""
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "用户问题",
+          "required": true,
+          "toolDescription": "需要检索的内容",
+          "value": [
+            "node-a55067b2",
+            "userChatInput"
+          ],
+          "connected": true,
+          "selectedTypeIndex": 0
+        }
+      ],
+      "outputs": [
+        {
+          "id": "quoteQA",
+          "key": "quoteQA",
+          "label": "core.module.Dataset quote.label",
+          "description": "特殊数组格式，搜索结果为空时，返回空数组。",
+          "type": "static",
+          "valueType": "datasetQuote"
+        }
+      ],
+      "position": {
+        "x": 600,
+        "y": 0
+      }
+    },
+    {
+      "nodeId": "node-b665d71d",
+      "name": "zabbix_get_item_value",
+      "intro": "Fetch extra metrics from Zabbix via HTTP request.",
+      "avatar": "plugins/dingding",
+      "flowNodeType": "tool",
+      "showStatus": true,
+      "position": {
+        "x": 600,
+        "y": 400
+      },
+      "version": "",
+      "inputs": [
+        {
+          "key": "webhookUrl",
+          "label": "钉钉机器人地址",
+          "renderTypeList": [
+            "input",
+            "reference"
+          ],
+          "valueType": "string",
+          "required": true
+        },
+        {
+          "key": "secret",
+          "label": "加签值",
+          "selectedTypeIndex": 0,
+          "renderTypeList": [
+            "input",
+            "reference"
+          ],
+          "valueType": "string",
+          "description": "钉钉机器人加签值",
+          "required": true
+        },
+        {
+          "key": "message",
+          "label": "发送的消息",
+          "selectedTypeIndex": 0,
+          "renderTypeList": [
+            "input",
+            "reference"
+          ],
+          "valueType": "string",
+          "description": "发送的消息",
+          "required": true,
+          "toolDescription": "发送的消息"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "错误信息",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "pluginId": "ZabbixGetItemValue",
+      "toolConfig": {
+        "systemTool": {
+          "toolId": "ZabbixGetItemValue"
+        }
+      },
+      "catchError": false
+    },
+    {
+      "nodeId": "node-9667944a",
+      "name": "compose_input",
+      "intro": "Compose final user input using alert + zabbix metrics.",
+      "avatar": "plugins/dingding",
+      "flowNodeType": "tool",
+      "showStatus": true,
+      "position": {
+        "x": 1200,
+        "y": 0
+      },
+      "version": "",
+      "inputs": [
+        {
+          "key": "webhookUrl",
+          "label": "钉钉机器人地址",
+          "renderTypeList": [
+            "input",
+            "reference"
+          ],
+          "valueType": "string",
+          "required": true
+        },
+        {
+          "key": "secret",
+          "label": "加签值",
+          "selectedTypeIndex": 0,
+          "renderTypeList": [
+            "input",
+            "reference"
+          ],
+          "valueType": "string",
+          "description": "钉钉机器人加签值",
+          "required": true
+        },
+        {
+          "key": "message",
+          "label": "发送的消息",
+          "selectedTypeIndex": 0,
+          "renderTypeList": [
+            "input",
+            "reference"
+          ],
+          "valueType": "string",
+          "description": "发送的消息",
+          "required": true,
+          "toolDescription": "发送的消息"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "错误信息",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "pluginId": "community-textEditor",
+      "toolConfig": {
+        "systemTool": {
+          "toolId": "community-textEditor"
+        }
+      },
+      "catchError": false
+    },
+    {
+      "nodeId": "node-cafca702",
+      "name": "final_solution",
+      "intro": "Generate final solution with concrete next actions.",
+      "avatar": "core/workflow/template/aiChat",
+      "flowNodeType": "chatNode",
+      "showStatus": true,
+      "position": {
+        "x": 1800,
+        "y": 0
+      },
+      "version": "4.9.7",
+      "inputs": [
+        {
+          "key": "model",
+          "renderTypeList": [
+            "settingLLMModel",
+            "reference"
+          ],
+          "label": "AI 模型",
+          "valueType": "string",
+          "value": "Qwen3-Next-80B-A3B-Thinking"
+        },
+        {
+          "key": "temperature",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "maxToken",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "isResponseAnswerText",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "value": true,
+          "valueType": "boolean"
+        },
+        {
+          "key": "aiChatQuoteRole",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string",
+          "value": "system"
+        },
+        {
+          "key": "quoteTemplate",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "quotePrompt",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatVision",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatReasoning",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "boolean",
+          "value": true
+        },
+        {
+          "key": "aiChatTopP",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "number"
+        },
+        {
+          "key": "aiChatStopSign",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatResponseFormat",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "aiChatJsonSchema",
+          "renderTypeList": [
+            "hidden"
+          ],
+          "label": "",
+          "valueType": "string"
+        },
+        {
+          "key": "systemPrompt",
+          "renderTypeList": [
+            "textarea",
+            "reference"
+          ],
+          "maxLength": 100000,
+          "isRichText": true,
+          "valueType": "string",
+          "label": "提示词",
+          "description": "模型固定的引导词，通过调整该内容，可以引导模型聊天方向。该内容会被固定在上下文的开头。可通过输入 / 插入选择变量\n如果关联了知识库，你还可以通过适当的描述，来引导模型何时去调用知识库搜索。例如：\n你是电影《星际穿越》的助手，当用户询问与《星际穿越》相关的内容时，请搜索知识库并结合搜索结果进行回答。",
+          "placeholder": "在此输入提示词",
+          "value": "你是运维专家。结合用户告警、Zabbix 指标补充信息与知识库引用，输出可执行的最终处理方案：排障步骤、风险提示、回滚/验证方法。"
+        },
+        {
+          "key": "history",
+          "renderTypeList": [
+            "numberInput",
+            "reference"
+          ],
+          "valueType": "chatHistory",
+          "label": "聊天记录",
+          "description": "最多携带多少轮对话记录",
+          "required": true,
+          "min": 0,
+          "max": 50,
+          "value": 6
+        },
+        {
+          "key": "quoteQA",
+          "renderTypeList": [
+            "settingDatasetQuotePrompt"
+          ],
+          "label": "",
+          "debugLabel": "知识库引用",
+          "valueType": "datasetQuote"
+        },
+        {
+          "key": "fileUrlList",
+          "renderTypeList": [
+            "reference",
+            "input"
+          ],
+          "label": "文件链接",
+          "debugLabel": "文件链接",
+          "description": "用户上传的文档和图片链接",
+          "valueType": "arrayString",
+          "value": [
+            [
+              "448745",
+              "userFiles"
+            ]
+          ]
+        },
+        {
+          "key": "userChatInput",
+          "renderTypeList": [
+            "reference",
+            "textarea"
+          ],
+          "valueType": "string",
+          "label": "用户问题",
+          "toolDescription": "用户问题",
+          "required": true,
+          "value": [
+            "448745",
+            "userChatInput"
+          ],
+          "connected": true,
+          "selectedTypeIndex": 0
+        }
+      ],
+      "outputs": [
+        {
+          "id": "history",
+          "key": "history",
+          "required": true,
+          "label": "新的上下文",
+          "description": "将本次回复内容拼接上历史记录，作为新的上下文返回",
+          "valueType": "chatHistory",
+          "valueDesc": "{\n  obj: System | Human | AI;\n  value: string;\n}[]",
+          "type": "static"
+        },
+        {
+          "id": "answerText",
+          "key": "answerText",
+          "required": true,
+          "label": "AI 回复内容",
+          "description": "将在 stream 回复完毕后触发",
+          "valueType": "string",
+          "type": "static",
+          "valueDesc": ""
+        },
+        {
+          "id": "reasoningText",
+          "key": "reasoningText",
+          "required": false,
+          "label": "思考过程",
+          "valueType": "string",
+          "type": "static",
+          "invalid": true,
+          "valueDesc": "",
+          "description": ""
+        },
+        {
+          "id": "system_error_text",
+          "key": "system_error_text",
+          "type": "error",
+          "valueType": "string",
+          "label": "错误信息",
+          "valueDesc": "",
+          "description": ""
+        }
+      ],
+      "catchError": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "node-a55067b2",
+      "target": "node-c0ced1b5",
+      "sourceHandle": "node-a55067b2-source-right",
+      "targetHandle": "node-c0ced1b5-target-left"
+    },
+    {
+      "source": "node-a55067b2",
+      "target": "node-b665d71d",
+      "sourceHandle": "node-a55067b2-source-right",
+      "targetHandle": "node-b665d71d-target-left"
+    },
+    {
+      "source": "node-c0ced1b5",
+      "target": "node-cafca702",
+      "sourceHandle": "node-c0ced1b5-source-right",
+      "targetHandle": "node-cafca702-target-left"
+    },
+    {
+      "source": "node-b665d71d",
+      "target": "node-9667944a",
+      "sourceHandle": "node-b665d71d-source-right",
+      "targetHandle": "node-9667944a-target-left"
+    },
+    {
+      "source": "node-9667944a",
+      "target": "node-cafca702",
+      "sourceHandle": "node-9667944a-source-right",
+      "targetHandle": "node-cafca702-target-left"
+    }
+  ]
+}

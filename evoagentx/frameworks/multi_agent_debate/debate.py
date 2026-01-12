@@ -22,6 +22,7 @@ from ...prompts.workflow.multi_agent_debate import (
 )
 from .pruning import PruningPipeline
 from ...agents.customize_agent import CustomizeAgent
+from ...utils.env import resolve_llm_model
 
 
 class DebateAgentOutput(LLMOutputParser):
@@ -47,7 +48,7 @@ class MultiAgentDebateActionGraph(ActionGraph):
     description: str = "Multi-agent debate workflow framework"
     # Unified LLM configuration: default configuration for all agents
     llm_config: LLMConfig = Field(default_factory=lambda: OpenAILLMConfig(
-        model="gpt-4o-mini",
+        model=resolve_llm_model(default="gpt-4o-mini"),
         openai_key=os.getenv("OPENAI_API_KEY")
     ), description="Default LLM configuration for all agents")
     # Unified agent configuration: all debaters use the same agent configuration

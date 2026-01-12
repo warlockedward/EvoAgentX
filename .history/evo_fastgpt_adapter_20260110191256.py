@@ -1,0 +1,278 @@
+
+import json
+import uuid
+import re
+from typing import Dict, List, Any, Optional, Tuple, Set
+from collections import defaultdict, deque
+
+# Constants for Layout
+NODE_WIDTH = 300
+NODE_HEIGHT = 150 # Estimated height of a node card
+SPACING_X = 100
+SPACING_Y = 100
+
+# Grid dimensions for the virtual grid
+GRID_CELL_WIDTH = 600  # FastGPT nodes are wide
+GRID_CELL_HEIGHT = 400
+
+class EvoToFastGPTAdapter:
+    """
+    Adapter class using a Strategy-like pattern (via internal methods) to convert
+    EvoAgentX workflow structures into FastGPT JSON schema.
+    """
+
+    def __init__(self, evo_workflow: Dict[str, Any], available_tools: List[Dict] = None):
+        self.evo_workflow = evo_workflow
+        self.available_tools = available_tools or []
+        
+        # Internal state
+        self.nodes_map: Dict[str, Dict] = {} # Map Evo Name -> FastGPT Node Object
+        self.node_id_map: Dict[str, str] = {} # Map Evo Name -> FastGPT Node ID
+        self.edges_list: List[Dict] = []
+        
+        # Dependency Graph for layout
+        self.adj_list = defaultdict(list)
+        self.rev_adj_list = defaultdict(list)
+
+    def transform(self) -> Dict[str, Any]:
+        """
+        Main execution flow (The Context).
+        1. Parse Topology
+        2. Generate Nodes (Logical)
+        3. Calculate Layout (Positioning Strategy)
+        4. Generate Edges (Connection Strategy)
+        5. Resolve Variable References (Data Flow Strategy)
+        """
+        # 1. Parse Topology
+        self._parse_topology()
+        
+        # 2. Generate Nodes (Logical)
+        self._generate_logical_nodes()
+        
+        # 3. Calculate Layout
+        layout_map = self._calculate_layered_layout()
+        self._apply_layout(layout_map)
+        
+        # 4. Generate Edges
+        self._generate_edges()
+        
+        # 5. Resolve References
+        self._resolve_variable_references()
+        
+        return {
+            "nodes": list(self.nodes_map.values()),
+            "edges": self.edges_list
+        }
+
+    def _generate_id(self, prefix: str) -> str:
+        return f"{prefix}-{str(uuid.uuid4())[:8]}"
+
+    # --- Strategy 1: Topology Parsing ---
+    def _parse_topology(self):
+        """
+        Builds adjacency lists from EvoWorkflow edges.
+        """
+        for edge in self.evo_workflow.get("edges", []):
+            u, v = edge["source"], edge["target"]
+            self.adj_list[u].append(v)
+            self.rev_adj_list[v].append(u)
+
+    # --- Strategy 2: Logical Node Generation ---
+    def _generate_logical_nodes(self):
+        """
+        Maps EvoAgentX Tasks to FastGPT Chat Nodes.
+        """
+        for evo_node in self.evo_workflow.get("nodes", []):
+            name = evo_node["name"]
+            node_id = self._generate_id("node")
+            self.node_id_map[name] = node_id
+            
+            # Extract prompt info (to be processed later)
+            agents = evo_node.get("agents", [])
+            raw_prompt = ""
+            if agents:
+                raw_prompt = agents[0].get("prompt", "") or agents[0].get("system_prompt", "")
+
+            fastgpt_node = {
+                "nodeId": node_id,
+                "name": name,
+                "intro": evo_node.get("description", ""),
+                "avatar": "/imgs/module/ai.png",
+                "flowNodeType": "chatNode",
+                "inputs": [
+                    {"key": "model", "value": "gpt-4o", "type": "string", "label": "Model"},
+                    {"key": "temperature", "value": 0, "type": "number", "label": "Temperature"},
+                    {"key": "maxToken", "value": 4000, "type": "number", "label": "Max Tokens"},
+                    {"key": "history", "value": 6, "type": "number", "label": "Chat History"},
+                    # System Prompt will be added in step 5
+                ],
+                "outputs": [
+                    {"id": "answer", "key": "answer", "label": "AI Answer", "type": "string"},
+                    {"id": "finish", "key": "finish", "label": "Finish", "type": "source"}
+                ],
+                "_raw_prompt": raw_prompt, # Temporary storage
+                "_evo_outputs": evo_node.get("outputs", []) # Temporary storage
+            }
+            self.nodes_map[name] = fastgpt_node
+
+    # --- Strategy 3: Layered DAG Layout ---
+    def _calculate_layered_layout(self) -> Dict[str, Dict[str, int]]:
+        """
+        Implements the Layered DAG Layout algorithm.
+        Returns a map: node_name -> {'x': int, 'y': int}
+        """
+        # 1. Determine Layer (Depth) for each node
+        # layer(u) = max(layer(parents)) + 1
+        layers: Dict[str, int] = {}
+        processing_queue = deque()
+        
+        # Find roots (nodes with no incoming edges)
+        all_nodes = set(n["name"] for n in self.evo_workflow.get("nodes", []))
+        targets = set(edge["target"] for edge in self.evo_workflow.get("edges", []))
+        roots = list(all_nodes - targets)
+        
+        # Initialize roots
+        for root in roots:
+            layers[root] = 0
+            processing_queue.append(root)
+            
+        # If no roots (cycle?), pick arbitrary node
+        if not roots and all_nodes:
+            first = list(all_nodes)[0]
+            layers[first] = 0
+            processing_queue.append(first)
+
+        # Topological traversal (BFS-like but waits for all dependencies)
+        # Note: Simple BFS doesn't guarantee max(parents). 
+        # We need to compute recursively with memoization or iterative with in-degree tracking.
+        # Let's use recursive depth calculation with cycle detection.
+        
+        memo_depth = {}
+        visiting = set()
+
+        def get_depth(node_name):
+            if node_name in memo_depth:
+                return memo_depth[node_name]
+            if node_name in visiting:
+                return 0 # Cycle detected, break it
+            
+            visiting.add(node_name)
+            
+            parents = self.rev_adj_list[node_name]
+            if not parents:
+                depth = 0
+            else:
+                depth = max(get_depth(p) for p in parents) + 1
+            
+            visiting.remove(node_name)
+            memo_depth[node_name] = depth
+            return depth
+
+        for node_name in all_nodes:
+            get_depth(node_name)
+            
+        # Group by layer
+        layer_groups = defaultdict(list)
+        for node_name, depth in memo_depth.items():
+            layer_groups[depth].append(node_name)
+            
+        # 2. Assign Coordinates based on Grid
+        layout = {}
+        for depth, group in layer_groups.items():
+            # Preserve original order or sort by name for stability
+            # group.sort() 
+            for i, node_name in enumerate(group):
+                # X = Depth * Width
+                # Y = Index * Height
+                x = depth * GRID_CELL_WIDTH
+                y = i * GRID_CELL_HEIGHT
+                layout[node_name] = {"x": x, "y": y}
+                
+        return layout
+
+    def _apply_layout(self, layout_map: Dict[str, Dict[str, int]]):
+        for name, pos in layout_map.items():
+            if name in self.nodes_map:
+                self.nodes_map[name]["position"] = pos
+
+    # --- Strategy 4: Edge Generation ---
+    def _generate_edges(self):
+        """
+        Maps Evo Dependencies to FastGPT Edges.
+        """
+        for edge in self.evo_workflow.get("edges", []):
+            u, v = edge["source"], edge["target"]
+            u_id = self.node_id_map.get(u)
+            v_id = self.node_id_map.get(v)
+            
+            if u_id and v_id:
+                fastgpt_edge = {
+                    "source": u_id,
+                    "target": v_id,
+                    "sourceHandle": f"{u_id}-source-finish",
+                    "targetHandle": f"{v_id}-target-systemPrompt", # Visual connection
+                    "type": "default" # or "button" if conditional
+                }
+                self.edges_list.append(fastgpt_edge)
+
+    # --- Strategy 5: Variable Slot Alignment ---
+    def _resolve_variable_references(self):
+        """
+        Replaces {{ var }} with {{ nodeId.output }}
+        """
+        for name, node in self.nodes_map.items():
+            raw_prompt = node.pop("_raw_prompt", "")
+            evo_outputs = node.pop("_evo_outputs", []) # Not currently used in ChatNode outputs, but could be
+            
+            # Identify parents
+            parents = self.rev_adj_list[name]
+            
+            # Regex replacement
+            # Iterate over all parents and their potential outputs
+            # Assuming EvoAgentX passes data implicitly or explicitly via variable names
+            
+            resolved_prompt = raw_prompt
+            
+            for parent_name in parents:
+                parent_id = self.node_id_map.get(parent_name)
+                # In Evo, outputs are defined in the parent node. 
+                # We need to look up the parent node definition in self.evo_workflow
+                parent_evo_node = next((n for n in self.evo_workflow["nodes"] if n["name"] == parent_name), None)
+                
+                if parent_evo_node:
+                    for output in parent_evo_node.get("outputs", []):
+                        var_name = output["name"]
+                        # Target: {{ nodeId.answer }} (assuming ChatNode always outputs to 'answer' in FastGPT for now)
+                        # Or if we mapped specific outputs: {{ nodeId.var_name }}
+                        # FastGPT Chat Node output is usually 'answer'. 
+                        # IF we want to reference specific variables, we assume the previous node outputted a JSON 
+                        # and we reference it? Or just the text.
+                        # For now, let's map ANY output variable from parent to the parent's 'answer' 
+                        # because ChatNode only has one main text output.
+                        # TODO: If Evo uses structured outputs, we might need to handle JSON parsing in FastGPT.
+                        
+                        fastgpt_ref = f"{{{{{parent_id}.answer}}}}"
+                        
+                        # Replace {{ var_name }} or {{ var_name.subpath }}
+                        # Simple replacement for base variable
+                        fastgpt_ref = f"{{{{{parent_id}.answer}}}}"
+                        resolved_prompt = resolved_prompt.replace(f"{{{{ {var_name} }}}}", fastgpt_ref)
+                        resolved_prompt = resolved_prompt.replace(f"{{{{{var_name}}}}}", fastgpt_ref)
+                        
+                        # Handle property access like {{ var_name.title }} -> {{ parent_id.answer.title }}
+                        # Regex pattern: {{ \s*var_name\.([\w\.]+)\s* }}
+                        pattern = re.compile(r"\{\{\s*" + re.escape(var_name) + r"\.([\w\.]+)\s*\}\}")
+                        # Replacement function
+                        def repl(match):
+                            subpath = match.group(1)
+                            return f"{{{{{parent_id}.answer.{subpath}}}}}"
+                        
+                        resolved_prompt = pattern.sub(repl, resolved_prompt)
+
+            # Add the System Prompt Input
+            node["inputs"].append({
+                "key": "systemPrompt",
+                "value": resolved_prompt,
+                "type": "string",
+                "label": "System Prompt"
+            })

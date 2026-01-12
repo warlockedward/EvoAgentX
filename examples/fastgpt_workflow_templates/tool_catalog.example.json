@@ -1,0 +1,19 @@
+[
+  {
+    "tool_name": "knowledge_base",
+    "description": "知识库检索（会生成 datasetSearchNode，需要提供 dataset_ids）"
+  },
+  {
+    "tool_name": "community-textEditor",
+    "description": "文本编排（会生成 textEditor 插件节点，用于拼装输入/中间结果）"
+  },
+  {
+    "tool_name": "HTTPGet",
+    "description": "HTTP 请求插件（示例：用于调用你自己的业务接口；需要 FastGPT 中存在同名插件）"
+  },
+  {
+    "tool_name": "MyERPQuery",
+    "description": "ERP 查询插件（示例：用于查物料/订单；需要 FastGPT 中存在同名插件）"
+  }
+]
+

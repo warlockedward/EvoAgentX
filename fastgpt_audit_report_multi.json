@@ -1,0 +1,178 @@
+{
+  "inputs": {
+    "workflows": [
+      "/Users/raistlin/Downloads/创新/EvoAgentX/标准库问答助手_副本.json",
+      "/Users/raistlin/Downloads/创新/EvoAgentX/康乃馨【现场版】.json",
+      "/Users/raistlin/Downloads/创新/EvoAgentX/k8s自动巡检_副本.json"
+    ],
+    "node_catalog_out": "/Users/raistlin/Downloads/创新/EvoAgentX/.fastgpt_knowledge/node_catalog.json"
+  },
+  "outputs": {
+    "prepared_dir": "/Users/raistlin/Downloads/创新/EvoAgentX/docs/prepared_fastgpt"
+  },
+  "per_file": [
+    {
+      "in": "/Users/raistlin/Downloads/创新/EvoAgentX/标准库问答助手_副本.json",
+      "out": "/Users/raistlin/Downloads/创新/EvoAgentX/docs/prepared_fastgpt/标准库问答助手_副本_prepared.json",
+      "counts": {
+        "nodes": 13,
+        "edges": 12
+      },
+      "observed": {
+        "flowNodeTypes": [
+          "answerNode",
+          "chatNode",
+          "datasetSearchNode",
+          "ifElseNode",
+          "readFiles",
+          "userGuide",
+          "variableUpdate",
+          "workflowStart"
+        ],
+        "pluginIds": []
+      }
+    },
+    {
+      "in": "/Users/raistlin/Downloads/创新/EvoAgentX/康乃馨【现场版】.json",
+      "out": "/Users/raistlin/Downloads/创新/EvoAgentX/docs/prepared_fastgpt/康乃馨【现场版】_prepared.json",
+      "counts": {
+        "nodes": 25,
+        "edges": 25
+      },
+      "observed": {
+        "flowNodeTypes": [
+          "answerNode",
+          "appModule",
+          "chatNode",
+          "code",
+          "contentExtract",
+          "httpRequest468",
+          "ifElseNode",
+          "loop",
+          "loopEnd",
+          "loopStart",
+          "readFiles",
+          "userGuide",
+          "workflowStart"
+        ],
+        "pluginIds": [
+          "6958ef4c23125630efa456db"
+        ]
+      }
+    },
+    {
+      "in": "/Users/raistlin/Downloads/创新/EvoAgentX/k8s自动巡检_副本.json",
+      "out": "/Users/raistlin/Downloads/创新/EvoAgentX/docs/prepared_fastgpt/k8s自动巡检_副本_prepared.json",
+      "counts": {
+        "nodes": 14,
+        "edges": 14
+      },
+      "observed": {
+        "flowNodeTypes": [
+          "answerNode",
+          "chatNode",
+          "classifyQuestion",
+          "code",
+          "datasetSearchNode",
+          "httpRequest468",
+          "ifElseNode",
+          "textEditor",
+          "userGuide",
+          "workflowStart"
+        ],
+        "pluginIds": []
+      }
+    }
+  ],
+  "observed_union": {
+    "flowNodeTypes": [
+      "answerNode",
+      "appModule",
+      "chatNode",
+      "classifyQuestion",
+      "code",
+      "contentExtract",
+      "datasetSearchNode",
+      "httpRequest468",
+      "ifElseNode",
+      "loop",
+      "loopEnd",
+      "loopStart",
+      "readFiles",
+      "textEditor",
+      "userGuide",
+      "variableUpdate",
+      "workflowStart"
+    ],
+    "pluginIds": [
+      "6958ef4c23125630efa456db"
+    ]
+  },
+  "adapter": {
+    "supported_flowNodeTypes": [
+      "answerNode",
+      "appModule",
+      "chatNode",
+      "classifyQuestion",
+      "code",
+      "contentExtract",
+      "datasetSearchNode",
+      "httpRequest468",
+      "ifElseNode",
+      "loop",
+      "loopEnd",
+      "loopStart",
+      "readFiles",
+      "textEditor",
+      "tool",
+      "userGuide",
+      "variableUpdate",
+      "workflowStart"
+    ],
+    "missing_flowNodeTypes_observed": []
+  },
+  "node_catalog": {
+    "meta_json": "/Users/raistlin/Downloads/创新/EvoAgentX/.fastgpt_upstream/document/content/docs/introduction/guide/dashboard/workflow/meta.json",
+    "pages": [
+      "ai_chat",
+      "dataset_search",
+      "tool",
+      "question_classify",
+      "content_extract",
+      "user-selection",
+      "form_input",
+      "text_editor",
+      "reply",
+      "document_parsing",
+      "http",
+      "tfswitch",
+      "variable_update",
+      "sandbox",
+      "loop",
+      "knowledge_base_search_merge",
+      "coreferenceResolution",
+      "laf",
+      "custom_feedback"
+    ],
+    "catalog_path": "/Users/raistlin/Downloads/创新/EvoAgentX/.fastgpt_knowledge/node_catalog.json",
+    "flowNodeTypes_in_catalog": [
+      "answerNode",
+      "appModule",
+      "chatNode",
+      "classifyQuestion",
+      "code",
+      "contentExtract",
+      "datasetSearchNode",
+      "httpRequest468",
+      "ifElseNode",
+      "loop",
+      "loopEnd",
+      "loopStart",
+      "readFiles",
+      "textEditor",
+      "userGuide",
+      "variableUpdate",
+      "workflowStart"
+    ]
+  }
+}

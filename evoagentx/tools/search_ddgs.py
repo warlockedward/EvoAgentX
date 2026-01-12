@@ -2,7 +2,19 @@
 
 from .search_base import SearchBase
 from .tool import Tool,Toolkit
-from ddgs import DDGS
+DDGS = None
+try:
+    from ddgs import DDGS as _DDGS
+
+    DDGS = _DDGS
+except ImportError:
+    try:
+        from duckduckgo_search import DDGS as _DDGS
+
+        DDGS = _DDGS
+    except ImportError:
+        DDGS = None
+
 from typing import Dict, Any, List, Optional
 
 class SearchDDGS(SearchBase):
@@ -57,6 +69,8 @@ class SearchDDGS(SearchBase):
             
         results = []
         try:
+            if DDGS is None:
+                raise ImportError("SearchDDGS requires package 'ddgs' or 'duckduckgo_search'.")
             # Step 1: Get search results using DDGS
             with DDGS() as ddgs:
                 search_results = list(ddgs.text(
@@ -184,4 +198,3 @@ class DDGSSearchToolkit(Toolkit):
         # Store search_ddgs as instance variable
         self.search_ddgs = search_ddgs
     
-

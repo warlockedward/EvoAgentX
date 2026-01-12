@@ -3,6 +3,7 @@ import os
 from dotenv import load_dotenv
 from evoagentx.models import OpenAILLMConfig, OpenAILLM
 from evoagentx.hitl import HITLOutsideConversationAgent, HITLManager
+from evoagentx.utils.env import resolve_llm_model
 # from evoagentx.workflow import WorkFlow, WorkFlowGraph
 # from evoagentx.workflow.workflow_graph import WorkFlowNode, WorkFlowEdge
 # from evoagentx.agents import AgentManager
@@ -21,7 +22,7 @@ async def main():
     
     # configure the LLM
     llm_config = OpenAILLMConfig(
-        model="gpt-4o", 
+        model=resolve_llm_model(default="gpt-4o"), 
         openai_key=OPENAI_API_KEY, 
         stream=True, 
         output_response=True

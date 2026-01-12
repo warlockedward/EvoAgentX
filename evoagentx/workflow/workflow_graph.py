@@ -64,6 +64,11 @@ class WorkFlowNode(BaseModule):
     agents: Optional[List[Union[str, dict]]] = None
     action_graph: Optional[ActionGraph] = None
     status: Optional[WorkFlowNodeState] = WorkFlowNodeState.PENDING
+    
+    # Extension fields for FastGPT/External Adapters
+    type: Optional[str] = Field(default=None, description="Type of the node (e.g., 'rag', 'tool', 'chat').")
+    tool_name: Optional[str] = Field(default=None, description="Name/ID of the tool or plugin if type is 'tool'.")
+    dataset_ids: Optional[List[str]] = Field(default=None, description="List of dataset IDs if type is 'rag'.")
 
     @field_validator('agents', mode="before")
     @classmethod
@@ -78,9 +83,15 @@ class WorkFlowNode(BaseModule):
             elif isinstance(agent, Agent):
                 validated_agents.append(agent.get_config())
             elif isinstance(agent, dict):
-                assert "name" in agent and "description" in agent, \
-                    "must provide the name and description of an agent when specifying an agent with a dict."
-                validated_agents.append(agent)
+                # Allow FastGPT classify agents (which have 'key') or standard agents (which need 'name'/'description')
+                if "key" in agent:
+                    # It's a FastGPT branch agent, pass it through
+                    validated_agents.append(agent)
+                else:
+                    # Standard agent validation
+                    assert "name" in agent and "description" in agent, \
+                        "must provide the name and description of an agent when specifying an agent with a dict."
+                    validated_agents.append(agent)
         return validated_agents
 
     @model_validator(mode="after")
@@ -240,6 +251,7 @@ class WorkFlowEdge(BaseModule):
     source: str 
     target: str 
     priority: int = 0 
+    condition: Optional[str] = None
 
     def __init__(self, edge_tuple: Optional[tuple]=(), **kwargs):
         """
@@ -266,12 +278,12 @@ class WorkFlowEdge(BaseModule):
     def init_from_tuple(self, edge_tuple: tuple) -> dict:
         if not edge_tuple:
             return {}
-        keys = ["source", "target", "priority"]
+        keys = ["source", "target", "priority", "condition"]
         data = {k: v for k, v in zip(keys, edge_tuple)}
         return data
     
     def compare_attrs(self):
-        return (self.source, self.target, self.priority)
+        return (self.source, self.target, self.priority, self.condition)
     
     def __eq__(self, other: "WorkFlowEdge"):
         if not isinstance(other, WorkFlowEdge):

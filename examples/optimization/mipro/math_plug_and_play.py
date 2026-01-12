@@ -9,6 +9,7 @@ from evoagentx.models import OpenAILLM, OpenAILLMConfig
 from evoagentx.optimizers import MiproOptimizer
 from evoagentx.core.callbacks import suppress_logger_info
 from evoagentx.utils.mipro_utils.register_utils import MiproRegistry
+from evoagentx.utils.env import resolve_llm_model
 
 
 load_dotenv()
@@ -82,9 +83,9 @@ class CustomProgram:
 
 def main():
 
-    openai_config = OpenAILLMConfig(model="gpt-4o-mini", openai_key=OPENAI_API_KEY, stream=True, output_response=False)
+    openai_config = OpenAILLMConfig(model=resolve_llm_model(default="gpt-4o-mini"), openai_key=OPENAI_API_KEY, stream=True, output_response=False)
     executor_llm = OpenAILLM(config=openai_config)
-    optimizer_config = OpenAILLMConfig(model="gpt-4o", openai_key=OPENAI_API_KEY, stream=True, output_response=False)
+    optimizer_config = OpenAILLMConfig(model=resolve_llm_model(default="gpt-4o"), openai_key=OPENAI_API_KEY, stream=True, output_response=False)
     optimizer_llm = OpenAILLM(config=optimizer_config)
 
     benchmark = MathSplits()

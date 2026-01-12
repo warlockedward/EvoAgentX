@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 
 from evoagentx.frameworks.multi_agent_debate.debate import MultiAgentDebateActionGraph
 from evoagentx.models import OpenAILLMConfig
+from evoagentx.utils.env import resolve_llm_model
 
 
 def get_llm_config():
@@ -11,7 +12,7 @@ def get_llm_config():
     openai_key = os.getenv("OPENAI_API_KEY")
     if not openai_key:
         raise RuntimeError("Set OPENAI_API_KEY for OpenAI access.")
-    model = os.getenv("OPENAI_MODEL", "gpt-4o")
+    model = resolve_llm_model(default="gpt-4o")
     return OpenAILLMConfig(
         model=model,
         openai_key=openai_key,
@@ -92,6 +93,5 @@ def main():
 
 if __name__ == "__main__":
     main()
-
 
 

@@ -10,9 +10,9 @@ from ..models import OpenAILLM, OpenAILLMConfig, BaseLLM
 from ..models.model_configs import LLMConfig
 from ..prompts.workflow.workflow_editor import WORKFLOW_EDITOR_PROMPT
 from ..core.logging import logger
+from ..utils.env import resolve_llm_model, resolve_openai_base_url
 
 load_dotenv()
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
 
 class MockLLMConfig(LLMConfig):
@@ -68,11 +68,11 @@ def default_llm_config():
     or when OPENAI_API_KEY is not available.
     """
     # Check if we're in a testing environment or if API key is missing
+    openai_api_key = (os.getenv("OPENAI_API_KEY") or "").strip()
     is_testing = (
         os.getenv("PYTEST_CURRENT_TEST") is not None or  # pytest environment
         os.getenv("CI") is not None or  # CI environment
-        OPENAI_API_KEY is None or  # no API key
-        OPENAI_API_KEY.strip() == ""  # empty API key
+        not openai_api_key
     )
     
     if is_testing:
@@ -86,8 +86,9 @@ def default_llm_config():
     else:
         # Return real OpenAI LLM for production environments
         llm_config = OpenAILLMConfig(
-            model="gpt-4o", 
-            openai_key=OPENAI_API_KEY, 
+            model=resolve_llm_model(default="gpt-4o"), 
+            openai_key=openai_api_key,
+            openai_base_url=resolve_openai_base_url(),
             stream=True, 
             output_response=True
         )
@@ -124,7 +125,7 @@ class WorkFlowEditor(BaseModule):
         max_retries (int): The maximum number of retries to edit the workflow json file.
     """
     save_dir: str
-    llm: Optional[BaseLLM] = Field(default=default_llm_config())
+    llm: Optional[BaseLLM] = Field(default_factory=default_llm_config)
     max_retries: Optional[int] = Field(default=3)
 
     def init_module(self):

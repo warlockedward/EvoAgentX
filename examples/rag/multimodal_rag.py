@@ -12,6 +12,7 @@ from evoagentx.rag.schema import Query, TextChunk
 from evoagentx.benchmark.real_mm_rag import RealMMRAG
 from evoagentx.models.openai_model import OpenAILLM
 from evoagentx.models.model_configs import OpenAILLMConfig
+from evoagentx.utils.env import resolve_llm_model
 
 
 # Load environment
@@ -99,7 +100,7 @@ def demonstrate_rag_to_generation_pipeline():
     try:
         # Initialize LLM with proper configuration
         llm_config = OpenAILLMConfig(
-            model="gpt-4o",
+            model=resolve_llm_model(default="gpt-4o"),
             openai_key=openai_key,
             temperature=0.1,
             max_tokens=300

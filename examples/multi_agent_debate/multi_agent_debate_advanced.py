@@ -23,6 +23,7 @@ from dotenv import load_dotenv
 from evoagentx.frameworks.multi_agent_debate.debate import MultiAgentDebateActionGraph
 from evoagentx.models.model_configs import OpenAILLMConfig, OpenRouterConfig
 from evoagentx.agents.customize_agent import CustomizeAgent
+from evoagentx.utils.env import resolve_llm_model
 
 
 def create_optimized_agent(role_name, role_description, model_config, temperature_adjustment=0.0):
@@ -105,8 +106,8 @@ def create_role_model_mapping():
     
     # Define model configurations
     models = {
-        "gpt4o_mini": OpenAILLMConfig(model="gpt-4o-mini", openai_key=openai_key, temperature=0.3),
-        "gpt4o": OpenAILLMConfig(model="gpt-4o", openai_key=openai_key, temperature=0.2),
+        "gpt4o_mini": OpenAILLMConfig(model=resolve_llm_model(default="gpt-4o-mini"), openai_key=openai_key, temperature=0.3),
+        "gpt4o": OpenAILLMConfig(model=resolve_llm_model(default="gpt-4o"), openai_key=openai_key, temperature=0.2),
         "llama": OpenRouterConfig(model="meta-llama/llama-3.1-70b-instruct", openrouter_key=openrouter_key, temperature=0.3),
     }
     

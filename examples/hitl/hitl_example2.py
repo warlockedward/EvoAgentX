@@ -15,6 +15,7 @@ from evoagentx.hitl import (
     HITLManager
 )
 from evoagentx.models import OpenAILLMConfig, OpenAILLM 
+from evoagentx.utils.env import resolve_llm_model
 
 load_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
@@ -33,7 +34,7 @@ async def main():
     print("🚀 EvoAgentX HITL user input collection example")
     print("=" * 60)
 
-    llm_config = OpenAILLMConfig(model="gpt-4o", openai_key=OPENAI_API_KEY, stream=True, output_response=True)
+    llm_config = OpenAILLMConfig(model=resolve_llm_model(default="gpt-4o"), openai_key=OPENAI_API_KEY, stream=True, output_response=True)
     llm = OpenAILLM(llm_config)
 
     # define user input fields

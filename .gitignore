@@ -128,3 +128,24 @@ workflows/
 workflows.db 
 evaluation_pipeline/checkpoints/ 
 evaluation_pipeline/results/
+
+# FastGPT local caches / upstream docs
+.fastgpt_knowledge/
+.fastgpt_upstream/
+
+# Generated workflows / reports (runtime artifacts)
+fastgpt_workflow_export*.json
+zabbix_rag_workflow_quickstart.json
+*eval*_report.json
+fastgpt_*_candidates/
+hitl_run/
+
+# More dotenv variants
+.env.*
+.envrc
+.direnv/
+
+# More dev caches
+.ruff_cache/
+.uv/
+.nox/

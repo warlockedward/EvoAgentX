@@ -1,0 +1,131 @@
+
+openapi: 3.0.3
+info:
+  title: Evo-Service API Protocol
+  description: |
+    Contract for communication between FastGPT (Client) and EvoAgentX (Server).
+    Defines the standard for workflow generation and optimization requests.
+  version: 1.0.0
+
+paths:
+  /generate-workflow:
+    post:
+      summary: Generate a FastGPT workflow from natural language
+      description: |
+        Takes a user prompt and available tool definitions, returns a complete
+        FastGPT workflow JSON with layout coordinates and variable references resolved.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - prompt
+              properties:
+                prompt:
+                  type: string
+                  description: User's natural language description of the desired workflow
+                  example: "Research AI agents and write a summary report"
+                available_tools:
+                  type: array
+                  description: List of tools available in the FastGPT environment
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                        description: Unique identifier of the tool
+                      description:
+                        type: string
+                        description: Description of what the tool does
+                      parameters:
+                        type: object
+                        description: JSON Schema of tool parameters
+      responses:
+        '200':
+          description: Successful generation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fastgpt_json:
+                    type: object
+                    description: Standard FastGPT Workflow JSON structure
+                    properties:
+                      nodes:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            nodeId:
+                              type: string
+                            name:
+                              type: string
+                            flowNodeType:
+                              type: string
+                              enum: [chatNode, toolNode, pluginNode]
+                            position:
+                              type: object
+                              properties:
+                                x:
+                                  type: integer
+                                y:
+                                  type: integer
+                      edges:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            source:
+                              type: string
+                            target:
+                              type: string
+                            sourceHandle:
+                              type: string
+                            targetHandle:
+                              type: string
+        '500':
+          description: Generation failed
+
+  /optimize-prompt:
+    post:
+      summary: Optimize a specific node's prompt using TextGrad
+      description: |
+        Takes a specific node's prompt and user feedback (negative), returns
+        an optimized version of the system prompt.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - current_prompt
+                - feedback
+              properties:
+                current_prompt:
+                  type: string
+                  description: The current system prompt of the node
+                feedback:
+                  type: string
+                  description: User's feedback or error log explaining why the current prompt failed
+                context:
+                  type: string
+                  description: Optional context about the workflow goal
+      responses:
+        '200':
+          description: Optimization successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  optimized_prompt:
+                    type: string
+                    description: The new, improved system prompt
+                  improvement_rationale:
+                    type: string
+                    description: Explanation of what changes were made and why
+

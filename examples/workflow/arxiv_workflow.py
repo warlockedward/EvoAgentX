@@ -5,6 +5,7 @@ from evoagentx.workflow import WorkFlowGenerator, WorkFlowGraph, WorkFlow
 from evoagentx.agents import AgentManager
 from evoagentx.tools.file_tool import FileToolkit
 from evoagentx.tools import ArxivToolkit   
+from evoagentx.utils.env import resolve_llm_model
 
 load_dotenv()  
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
@@ -13,7 +14,7 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 def main():
 
     openai_config = OpenAILLMConfig(
-        model="gpt-4o",
+        model=resolve_llm_model(default="gpt-4o"),
         openai_key=OPENAI_API_KEY,
         stream=True,
         output_response=True,

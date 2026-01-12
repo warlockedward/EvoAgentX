@@ -5,7 +5,7 @@ from ..core.logging import logger
 from ..models.base_model import BaseLLM
 from .action import Action, ActionInput, ActionOutput
 from ..prompts.task_planner import TASK_PLANNING_ACTION
-from ..workflow.workflow_graph import WorkFlowNode
+from ..workflow.workflow_graph import WorkFlowNode, WorkFlowEdge
 
 
 class TaskPlanningInput(ActionInput):
@@ -15,6 +15,7 @@ class TaskPlanningInput(ActionInput):
     goal: str = Field(description="A clear and detailed description of the user's goal, specifying what needs to be achieved.")
     history: Optional[str] = Field(default=None, description="Optional field containing previously generated task plan.")
     suggestion: Optional[str] = Field(default=None, description="Optional suggestions or ideas to guide the planning process.")
+    platform_instructions: Optional[str] = Field(default="", description="Optional platform specific instructions.")
 
 
 class TaskPlanningOutput(ActionOutput):
@@ -22,6 +23,7 @@ class TaskPlanningOutput(ActionOutput):
     Output structure for the task planning action.
     """
     sub_tasks: List[WorkFlowNode] = Field(description="A list of sub-tasks that collectively achieve user's goal.")
+    edges: List[WorkFlowEdge] = Field(default_factory=list, description="Optional workflow edges. For classify nodes, edges may include condition.")
     
 
 class TaskPlanning(Action):
@@ -64,14 +66,16 @@ class TaskPlanning(Action):
             logger.error("TaskPlanning action received invalid `inputs`: None or empty.")
             raise ValueError('The `inputs` to TaskPlanning action is None or empty.')
 
-        prompt_params_names = ["goal", "history", "suggestion"]
+        prompt_params_names = ["goal", "history", "suggestion", "platform_instructions"]
         prompt_params_values = {param: inputs.get(param, "") for param in prompt_params_names}
         prompt = self.prompt.format(**prompt_params_values)
+        toolkits = kwargs.get("toolkits")
         task_plan = llm.generate(
             prompt = prompt, 
             system_message = sys_msg, 
             parser=self.outputs_format,
-            parse_mode="json"
+            parse_mode="json",
+            toolkits=toolkits
         )
         
         if return_prompt:

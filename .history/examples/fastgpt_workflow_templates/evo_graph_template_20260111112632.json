@@ -1,0 +1,137 @@
+{
+  "goal": "在这里写你的目标：一句话描述工作流要解决什么问题。",
+  "nodes": [
+    {
+      "name": "kb_search",
+      "description": "从知识库检索相关资料（可选）。",
+      "type": "rag",
+      "dataset_ids": [
+        "datasetId1"
+      ],
+      "inputs": [
+        {
+          "name": "goal",
+          "type": "string",
+          "description": "User goal",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "kb_context",
+          "type": "string",
+          "description": "KB context",
+          "required": true
+        }
+      ],
+      "agents": [
+        {
+          "name": "rag_agent",
+          "description": "KB Retriever",
+          "prompt": "请检索并返回与用户问题最相关的知识片段。"
+        }
+      ]
+    },
+    {
+      "name": "call_api",
+      "description": "调用外部业务接口（可选）。",
+      "type": "tool",
+      "tool_name": "MyERPQuery",
+      "inputs": [
+        {
+          "name": "goal",
+          "type": "string",
+          "description": "User goal",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "api_raw",
+          "type": "string",
+          "description": "API raw response",
+          "required": true
+        }
+      ],
+      "agents": [
+        {
+          "name": "api_agent",
+          "description": "API Caller",
+          "prompt": "根据用户问题调用插件并返回原始结果。"
+        }
+      ]
+    },
+    {
+      "name": "compose_input",
+      "description": "将用户输入与检索/接口结果拼装成最终输入（可选）。",
+      "type": "tool",
+      "tool_name": "community-textEditor",
+      "inputs": [
+        {
+          "name": "goal",
+          "type": "string",
+          "description": "User goal",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "composed_text",
+          "type": "string",
+          "description": "Composed text",
+          "required": true
+        }
+      ],
+      "agents": [
+        {
+          "name": "composer",
+          "description": "Text Composer",
+          "prompt": "用户输入：{{q}}\n\n知识库：\n{{kb_context}}\n\n接口返回：\n{{api_raw}}\n\n请将上述信息整理成给最终模型的输入。"
+        }
+      ]
+    },
+    {
+      "name": "final_answer",
+      "description": "生成最终结果。",
+      "type": "chat",
+      "inputs": [
+        {
+          "name": "goal",
+          "type": "string",
+          "description": "User goal",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "final_answer",
+          "type": "string",
+          "description": "Final answer",
+          "required": true
+        }
+      ],
+      "agents": [
+        {
+          "name": "solver",
+          "description": "Solution Generator",
+          "prompt": "你是业务专家。基于用户输入与上下文，输出最终结果。严格遵循输出格式要求。"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "kb_search",
+      "target": "final_answer"
+    },
+    {
+      "source": "call_api",
+      "target": "compose_input"
+    },
+    {
+      "source": "compose_input",
+      "target": "final_answer"
+    }
+  ]
+}
+

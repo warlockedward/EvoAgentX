@@ -97,7 +97,7 @@ class WorkFlowGenerator(BaseModule):
                 time.sleep(sleep_time)
                 cur_retries += 1
 
-    def generate_workflow(self, goal: str, existing_agents: Optional[List[Agent]] = None, retry: int = 1, **kwargs) -> WorkFlowGraph:
+    def generate_workflow(self, goal: str, existing_agents: Optional[List[Agent]] = None, retry: int = 1, target_platform: str = "evoagentx", **kwargs) -> WorkFlowGraph:
         # Validate input
         if not goal or len(goal.strip()) < 10:
             raise ValueError("Goal must be at least 10 characters and descriptive")
@@ -112,7 +112,8 @@ class WorkFlowGenerator(BaseModule):
             retries_left=retry,
             goal=goal,
             history=plan_history,
-            suggestion=plan_suggestion
+            suggestion=plan_suggestion,
+            target_platform=target_platform
         )
         cur_retries += added_retries
 
@@ -152,15 +153,44 @@ class WorkFlowGenerator(BaseModule):
 
         return workflow
 
-    def generate_plan(self, goal: str, history: Optional[str] = None, suggestion: Optional[str] = None) -> TaskPlanningOutput:
+    def generate_plan(self, goal: str, history: Optional[str] = None, suggestion: Optional[str] = None, target_platform: str = "evoagentx") -> TaskPlanningOutput:
+        # Define instructions locally to avoid circular imports
+        FASTGPT_INSTRUCTIONS = """
+FastGPT planning hints:
+- Each sub_task may include "type": "chat" | "rag" | "tool" | "classify" | "loop" (default: "chat").
+- If type="rag": optional "dataset_ids": ["..."].
+- If type="tool": MUST include "tool_name".
+- If type="classify": MUST include "agents" with at least 2 branches, each branch has key/value/label.
+- If type="loop":
+  - MUST include "children" list of node names that are inside the loop.
+  - Typically used for iterating over a list or repeating a task until condition met.
+- Prefer outputting an explicit "edges" list (in addition to I/O inference).
+- For edges out of a classify node: MUST set edge.condition to one of agents.key.
+""".strip()
+
+        EVOAGENTX_INSTRUCTIONS = """
+For EvoAgentX Platform:
+- Focus on logical sub-task decomposition.
+- Standard "chat" or "code_generation" tasks are primary.
+- No special "type" field is required unless using specific internal tools.
+"""
+        
         history = "" if history is None else history
         suggestion = "" if suggestion is None else suggestion
+        
+        platform_instructions = ""
+        if target_platform == "fastgpt":
+            platform_instructions = FASTGPT_INSTRUCTIONS
+        else:
+            platform_instructions = EVOAGENTX_INSTRUCTIONS
+            
         task_planner: TaskPlanner = self.task_planner
-        task_planning_action_data = {"goal": goal, "history": history, "suggestion": suggestion}
+        task_planning_action_data = {"goal": goal, "history": history, "suggestion": suggestion, "platform_instructions": platform_instructions}
         task_planning_action_name = task_planner.task_planning_action_name
         message: Message = task_planner.execute(
             action_name=task_planning_action_name,
             action_input_data=task_planning_action_data,
+            toolkits=self.tools,
             return_msg_type=MessageType.REQUEST
         )
         return message.content
@@ -178,6 +208,10 @@ class WorkFlowGenerator(BaseModule):
         workflow_desc = workflow.get_workflow_description()
         agent_generation_action_name = agent_generator.agent_generation_action_name
         for subtask in workflow.nodes:
+            if subtask.type == "classify":
+                continue
+            if subtask.agents and any(isinstance(a, dict) and "key" in a for a in subtask.agents):
+                continue
             subtask_fields = ["name", "description", "reason", "inputs", "outputs"]
             subtask_data = {key: value for key, value in subtask.to_dict(ignore=["class_name"]).items() if key in subtask_fields}
             subtask_desc = json.dumps(subtask_data, indent=4)
@@ -186,6 +220,7 @@ class WorkFlowGenerator(BaseModule):
             agents: AgentGenerationOutput = agent_generator.execute(
                 action_name=agent_generation_action_name, 
                 action_input_data=agent_generation_action_data,
+                toolkits=self.tools,
                 return_msg_type=MessageType.RESPONSE
             ).content
             # todo I only handle generated agents
@@ -200,16 +235,17 @@ class WorkFlowGenerator(BaseModule):
     # def review_plan(self, goal: str, )
     def build_workflow_from_plan(self, goal: str, plan: TaskPlanningOutput) -> WorkFlowGraph:
         nodes: List[WorkFlowNode] = plan.sub_tasks
-        # infer edges from sub-tasks' inputs and outputs
-        edges: List[WorkFlowEdge] = []
-        for node in nodes:
-            for another_node in nodes:
-                if node.name == another_node.name:
-                    continue
-                node_output_params = [param.name for param in node.outputs]
-                another_node_input_params = [param.name for param in another_node.inputs]
-                if any([param in another_node_input_params for param in node_output_params]):
-                    edges.append(WorkFlowEdge(edge_tuple=(node.name, another_node.name)))
+        edges: List[WorkFlowEdge] = list(getattr(plan, "edges", []) or [])
+        if not edges:
+            # infer edges from sub-tasks' inputs and outputs
+            for node in nodes:
+                for another_node in nodes:
+                    if node.name == another_node.name:
+                        continue
+                    node_output_params = [param.name for param in node.outputs]
+                    another_node_input_params = [param.name for param in another_node.inputs]
+                    if any([param in another_node_input_params for param in node_output_params]):
+                        edges.append(WorkFlowEdge(edge_tuple=(node.name, another_node.name)))
         workflow = WorkFlowGraph(goal=goal, nodes=nodes, edges=edges)
         return workflow
     

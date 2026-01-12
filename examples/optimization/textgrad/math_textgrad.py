@@ -9,6 +9,7 @@ from evoagentx.models import OpenAILLM, OpenAILLMConfig
 from evoagentx.optimizers import TextGradOptimizer
 from evoagentx.prompts import StringTemplate
 from evoagentx.workflow import SequentialWorkFlowGraph
+from evoagentx.utils.env import resolve_llm_model
 
 load_dotenv()
 
@@ -53,10 +54,10 @@ math_graph_data = {
 
 def main(): 
 
-    executor_config = OpenAILLMConfig(model="gpt-4o-mini")
+    executor_config = OpenAILLMConfig(model=resolve_llm_model(default="gpt-4o-mini"))
     executor_llm = OpenAILLM(config=executor_config)
 
-    optimizer_config = OpenAILLMConfig(model="gpt-4o")
+    optimizer_config = OpenAILLMConfig(model=resolve_llm_model(default="gpt-4o"))
     optimizer_llm = OpenAILLM(config=optimizer_config)
 
     benchmark = MathSplits()

@@ -184,11 +184,13 @@ class AgentGeneration(Action):
             ]
             prompt_params_values["tools"] = AGENT_GENERATION_TOOLS_PROMPT.format(tools_description=tool_description)
         prompt = self.prompt.format(**prompt_params_values)
+        toolkits = kwargs.get("toolkits")
         agents = llm.generate(
             prompt = prompt, 
             system_message = sys_msg, 
             parser=outputs_format,
-            parse_mode="json"
+            parse_mode="json",
+            toolkits=toolkits
         )
         
         if return_prompt:

@@ -9,6 +9,7 @@ from evoagentx.evaluators import Evaluator
 from evoagentx.core.logging import logger
 from evoagentx.prompts import MiproPromptTemplate 
 from evoagentx.optimizers.mipro_optimizer import WorkFlowMiproOptimizer 
+from evoagentx.utils.env import resolve_llm_model
 
 load_dotenv()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
@@ -58,9 +59,9 @@ math_graph_data = {
 
 def main():
 
-    openai_config = OpenAILLMConfig(model="gpt-4o-mini", openai_key=OPENAI_API_KEY, stream=True, output_response=False)
+    openai_config = OpenAILLMConfig(model=resolve_llm_model(default="gpt-4o-mini"), openai_key=OPENAI_API_KEY, stream=True, output_response=False)
     executor_llm = OpenAILLM(config=openai_config)
-    optimizer_config = OpenAILLMConfig(model="gpt-4o", openai_key=OPENAI_API_KEY, stream=True, output_response=False)
+    optimizer_config = OpenAILLMConfig(model=resolve_llm_model(default="gpt-4o"), openai_key=OPENAI_API_KEY, stream=True, output_response=False)
     optimizer_llm = OpenAILLM(config=optimizer_config)
     
     benchmark = MathSplits()
